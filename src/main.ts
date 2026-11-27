@@ -11,9 +11,7 @@ import '@fontsource/manrope/latin-800.css';
 import './styles.css';
 import { renderTabs, tabFromHash, TABS } from './ui/tabs';
 import { getDb } from './data/store';
-
-// Открываем хранилище сразу при запуске
-getDb().catch((e) => console.error('Хранилище не открылось', e));
+import { META_MODE, mountOnboarding } from './screens/onboarding';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -27,6 +25,7 @@ const screen = document.getElementById('screen')!;
 const tabs = document.getElementById('tabs')!;
 
 function show(): void {
+  if (document.body.classList.contains('no-tabs')) return;
   if (location.hash === '#/add') {
     // Шторка «Новая операция» — задача R-10
     history.replaceState(null, '', '#/' + tabFromHash(sessionStorage.getItem('lastTab') ?? ''));
@@ -39,8 +38,31 @@ function show(): void {
   document.title = `${tab.label} · Stats`;
 }
 
-window.addEventListener('hashchange', show);
-show();
+async function start(): Promise<void> {
+  window.addEventListener('hashchange', show);
+  try {
+    const db = await getDb();
+    if (!(await db.getMeta(META_MODE))) {
+      // Первый запуск — сначала подключение Monobank или ручной режим
+      document.body.classList.add('no-tabs');
+      document.title = 'Stats';
+      mountOnboarding(screen, {
+        db,
+        onDone: () => {
+          document.body.classList.remove('no-tabs');
+          history.replaceState(null, '', '#/home');
+          show();
+        },
+      });
+      return;
+    }
+  } catch (e) {
+    console.error('Хранилище не открылось', e);
+  }
+  show();
+}
+
+void start();
 
 // Работа без сети — только в собранной версии (в разработке кэш мешал бы правкам)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
