@@ -12,14 +12,14 @@ import { makeCategorizer } from '../data/categorize';
 export const DAY = 86400;
 export const MONTH = 31 * DAY;
 export const GAP = 60; // секунд между запросами одного вида
-const PAGE = 500;
+export const PAGE = 500;
 const OVERLAP = 3600; // перекрытие окна: операции «в обработке» могут прийти с прошлым временем
 const STALE = DAY; // раз в сутки перечитываем выписку даже без изменения остатка
 
 export const META_LAST_SYNC = 'lastSyncAt';
 export const META_CALL_INFO = 'monoCallInfoAt';
-const META_CALL_STMT = 'monoCallStmtAt';
-const stmtKey = (accountId: string) => `stmtTo:${accountId}`;
+export const META_CALL_STMT = 'monoCallStmtAt';
+export const stmtKey = (accountId: string) => `stmtTo:${accountId}`;
 
 /** Операция из выписки Monobank. */
 export interface MonoStatementItem {
@@ -75,7 +75,7 @@ export function toOperation(item: MonoStatementItem, accountId: string): Operati
   };
 }
 
-const realSleep = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000));
+export const realSleep = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000));
 
 /** Время по-человечески: «в 14:34». */
 export function clock(sec: number): string {

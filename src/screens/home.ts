@@ -9,6 +9,7 @@ import { META_MODE, META_TOKEN } from './onboarding';
 import { esc, greeting, longDate, money, updatedAt, when } from '../ui/format';
 import { category } from '../data/categories';
 import { recategorizeAll } from '../data/categorize';
+import { ensureHistory, META_HISTORY_STATE, progressOf, runHistory, type HistoryProgress, type HistoryState } from '../mono/history';
 
 interface Options {
   db: Db;
@@ -26,6 +27,73 @@ let showTransfers = false;
 let recategorized = false;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((f) => f());
+
+// Загрузка истории (R-09) — тоже в фоне, пока приложение открыто
+let historyRun: Promise<void> | null = null;
+let history: HistoryProgress | null = null;
+
+interface HistoryOptions {
+  fetchFn?: typeof fetch;
+  now?: () => number;
+  sleep?: (seconds: number) => Promise<void>;
+  isOnline?: () => boolean;
+}
+
+/** Запускает (или продолжает) загрузку истории, если она нужна. Повторный вызов во время загрузки ничего не делает. */
+export function startHistory(db: Db, o: HistoryOptions = {}): Promise<void> {
+  if (historyRun) return historyRun;
+  const now = o.now ?? (() => Math.floor(Date.now() / 1000));
+  historyRun = (async () => {
+    try {
+      const token = await db.getMeta<string>(META_TOKEN);
+      const state = await ensureHistory(db, now());
+      if (!token || !state || state.finished) {
+        history = null;
+        return;
+      }
+      history = progressOf(state, null, null);
+      notify();
+      await runHistory({
+        db,
+        token,
+        fetchFn: o.fetchFn,
+        now,
+        sleep: o.sleep,
+        onProgress: (p) => {
+          history = p;
+          notify();
+        },
+      });
+      history = null;
+    } catch (e) {
+      const state = await db.getMeta<HistoryState>(META_HISTORY_STATE);
+      history = state ? progressOf(state, null, errorText(e, (o.isOnline ?? (() => navigator.onLine))())) : null;
+    } finally {
+      historyRun = null;
+      notify();
+    }
+  })();
+  return historyRun;
+}
+
+function historyCard(h: HistoryProgress): string {
+  const pct = h.total ? Math.round((h.done / h.total) * 100) : 0;
+  const mark = { done: '✓', loading: '…', waiting: '·' } as const;
+  const months = h.months
+    .map((m) => `<li class="hist-m is-${m.state}"><span aria-hidden="true">${mark[m.state]}</span>${esc(m.name)}<span class="sr">${m.state === 'done' ? ' — загружен' : m.state === 'loading' ? ' — загружается' : ''}</span></li>`)
+    .join('');
+  const left = h.minutesLeft;
+  return `<section class="card hist" aria-live="polite">
+    <div class="hist-head"><h2 class="hist-title">Загружаем историю из Monobank</h2><span class="hist-count">${h.done} из ${h.total}</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${h.total}" aria-valuenow="${h.done}" aria-label="Загрузка истории"><div style="width:${pct}%"></div></div>
+    <ul class="hist-months">${months}</ul>
+    ${
+      h.error
+        ? `<p class="hist-error">${esc(h.error)} Уже загруженное сохранено — продолжим с того же места.</p><button class="banner-btn" id="hist-retry" type="button">Продолжить</button>`
+        : `<p class="hist-note">Осталось около ${left} ${left % 10 === 1 && left % 100 !== 11 ? 'минуты' : 'минут'}. Monobank отдаёт по одному запросу в минуту. Приложением уже можно пользоваться — можно и закрыть, продолжим при следующем открытии.</p>`
+    }
+  </section>`;
+}
 
 const REFRESH_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>`;
 const ALERT_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>`;
@@ -63,9 +131,12 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
     ]);
     if (!active) return; // экран уже сменили
     const mono = mode === 'mono';
+    const loadingHistory = historyRun !== null;
     const status = progress
       ? progressText(progress)
-      : lastSync
+      : loadingHistory
+        ? ''
+        : lastSync
         ? `Обновлено ${updatedAt(lastSync, t)}`
         : mono
           ? 'Ещё не обновляли — нажмите кнопку справа'
@@ -97,9 +168,10 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
           <div class="eyebrow">${esc(longDate(t))}</div>
           <h1 class="home-greet">${esc(greeting(t))}</h1>
         </div>
-        ${mono ? `<button class="icon-btn" id="home-refresh" type="button" aria-label="Обновить из Monobank"${progress ? ' disabled aria-busy="true"' : ''}>${REFRESH_ICON}</button>` : ''}
+        ${mono ? `<button class="icon-btn" id="home-refresh" type="button" aria-label="Обновить из Monobank"${progress || loadingHistory ? ` disabled${progress ? ' aria-busy="true"' : ''}` : ''}>${REFRESH_ICON}</button>` : ''}
       </div>
       ${status ? `<p class="sync-status" aria-live="polite">${esc(status)}</p>` : ''}
+      ${history ? historyCard(history) : ''}
       ${
         lastError
           ? `<div class="banner" role="alert">
@@ -126,6 +198,7 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
 
     root.querySelector('#home-refresh')?.addEventListener('click', start);
     root.querySelector('#home-retry')?.addEventListener('click', start);
+    root.querySelector('#hist-retry')?.addEventListener('click', () => void startHistory(db, opts));
     root.querySelector('#home-transfers')?.addEventListener('click', () => {
       showTransfers = !showTransfers;
       void render();
@@ -133,7 +206,7 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
   };
 
   const start = async () => {
-    if (running) return;
+    if (running || historyRun) return;
     const token = await db.getMeta<string>(META_TOKEN);
     if (!token) return;
     lastError = null;

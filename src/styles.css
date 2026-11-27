@@ -111,6 +111,22 @@ body.no-tabs #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 .op-sum { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .op-sum.is-income { color: var(--green); }
 .op.is-transfer .op-name, .op.is-transfer .op-sum { color: var(--muted); }
+
+/* Загрузка истории (макет «Загрузка истории») */
+.hist { display: flex; flex-direction: column; gap: 14px; }
+.hist-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.hist-title { margin: 0; font-size: 16px; font-weight: 600; }
+.hist-count { font-size: 14px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar > div { height: 8px; border-radius: 4px; background: var(--accent); transition: width 0.3s; }
+.hist-months { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px; }
+.hist-m { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.hist-m > span:first-child { width: 18px; text-align: center; font-weight: 700; }
+.hist-m.is-done { color: var(--green); }
+.hist-m.is-loading { color: var(--accent); }
+.hist-note, .hist-error { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.hist-error { color: #6B3A12; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ops-toggle { width: 100%; margin-top: 4px; font-size: 14px; }
 
 /* Нижние вкладки: 4 раздела и «+» по центру */

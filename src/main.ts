@@ -12,7 +12,7 @@ import './styles.css';
 import { renderTabs, tabFromHash, TABS } from './ui/tabs';
 import { getDb } from './data/store';
 import { META_MODE, mountOnboarding } from './screens/onboarding';
-import { mountHome } from './screens/home';
+import { mountHome, startHistory } from './screens/home';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -64,10 +64,13 @@ async function start(): Promise<void> {
           document.body.classList.remove('no-tabs');
           history.replaceState(null, '', '#/home');
           show();
+          void startHistory(db);
         },
       });
       return;
     }
+    // История за выбранные месяцы: начать или продолжить с того же места
+    void startHistory(db);
   } catch (e) {
     console.error('Хранилище не открылось', e);
   }
