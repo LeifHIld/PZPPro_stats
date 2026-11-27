@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5847E0}a:hover{color:#3F2FC0}
+</style>
+</helmet>
+<div style="width: 390px; height: 1200px; position: relative; overflow: hidden; background: {{t.bg}}; color: {{t.text}}; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 56px 20px 120px; display: flex; flex-direction: column; gap: 16px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: {{t.muted}}">Пятница, 27 ноября</div>
+        <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 24px; font-weight: 700">Добрый день</h1>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button aria-label="Обновить из Monobank" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: {{t.card}}; color: {{t.text}}; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 4v5h-5"></path></svg>
+        </button>
+        <button aria-label="Настройки" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid {{t.line}}; background: {{t.card}}; color: {{t.text}}; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+        </button>
+      </div>
+    </div>
+
+    <section style="background: {{t.card}}; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div style="font-size: 14px; color: {{t.muted}}">Общий баланс</div>
+        <div style="display: flex; background: {{t.bg}}; border-radius: 10px; padding: 3px; font-size: 13px">
+          <span style="padding: 5px 10px; color: {{t.muted}}">Неделя</span>
+          <span style="padding: 5px 10px; border-radius: 8px; background: {{t.card}}; font-weight: 600">Месяц</span>
+        </div>
+      </div>
+      <div style="font-family: Manrope, Inter, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -0.02em">34 330 ₴</div>
+      <div style="font-size: 13px; color: {{t.green}}; font-weight: 600">↑ 8,4 % <span style="color: {{t.muted}}; font-weight: 400">за этот месяц</span></div>
+      <svg width="310" height="110" viewBox="0 0 310 110" role="img" aria-label="Баланс за ноябрь вырос с 31 700 до 34 330 гривен">
+        <path d="M0 78 C30 74 45 64 70 66 S115 84 140 80 S185 52 210 56 S250 70 270 44 S295 30 310 28" fill="none" stroke="{{t.accent}}" stroke-width="2.5" stroke-linecap="round"></path>
+        <circle cx="270" cy="44" r="5" fill="{{t.accent}}" stroke="{{t.card}}" stroke-width="2"></circle>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: {{t.muted}}">
+        <span>1 нояб</span><span>8</span><span>15</span><span>22</span><span>27</span>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: {{t.card}}; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 12px; color: {{t.muted}}">Доходы</div>
+        <div style="font-family: Manrope, Inter, sans-serif; font-size: 16px; font-weight: 700">42 000 ₴</div>
+        <div style="font-size: 11px; color: {{t.green}}; font-weight: 600">+5 % к окт.</div>
+      </div>
+      <div style="background: {{t.card}}; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 12px; color: {{t.muted}}">Расходы</div>
+        <div style="font-family: Manrope, Inter, sans-serif; font-size: 16px; font-weight: 700">27 845 ₴</div>
+        <div style="font-size: 11px; color: {{t.warn}}; font-weight: 600">+12 % к окт.</div>
+      </div>
+      <div style="background: {{t.card}}; border-radius: 18px; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 12px; color: {{t.muted}}">Накопления</div>
+        <div style="font-family: Manrope, Inter, sans-serif; font-size: 16px; font-weight: 700">6 000 ₴</div>
+        <div style="font-size: 11px; color: {{t.muted}}">14 % дохода</div>
+      </div>
+    </div>
+
+    <section style="background: {{t.card}}; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 17px; font-weight: 700">Последние операции</h2>
+        <a href="#" style="font-size: 14px; color: {{t.accent}}; text-decoration: none; font-weight: 500">Все</a>
+      </div>
+      <sc-for list="{{ops}}" as="op" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="width: 40px; height: 40px; border-radius: 12px; background: {{op.tint}}; color: {{op.color}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0">{{op.letter}}</div>
+          <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <div style="font-size: 15px; font-weight: 500">{{op.name}}</div>
+            <div style="font-size: 12px; color: {{t.muted}}">{{op.meta}}</div>
+          </div>
+          <div style="font-size: 15px; font-weight: 600; color: {{op.amountColor}}; white-space: nowrap">{{op.amount}}</div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="background: {{t.card}}; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 17px; font-weight: 700">Бюджет на ноябрь</h2>
+        <a href="#" style="font-size: 14px; color: {{t.accent}}; text-decoration: none; font-weight: 500">Изменить</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: {{t.muted}}">Всего потрачено</span><span><b>17 170 ₴</b> <span style="color: {{t.muted}}">из 20 000 ₴</span></span></div>
+        <div style="height: 8px; border-radius: 4px; background: {{t.track}}"><div style="width: 86%; height: 8px; border-radius: 4px; background: {{t.accent}}"></div></div>
+      </div>
+      <sc-for list="{{budgets}}" as="b" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; font-size: 14px">
+            <span style="font-weight: 500">{{b.name}}</span>
+            <span style="color: {{b.sumColor}}">{{b.sum}}</span>
+          </div>
+          <div style="height: 6px; border-radius: 3px; background: {{t.track}}"><div style="width: {{b.pct}}; height: 6px; border-radius: 3px; background: {{b.color}}"></div></div>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+
+  <nav aria-label="Разделы" style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: {{t.card}}; border-top: 1px solid {{t.line}}; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; box-sizing: border-box">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: {{t.accent}}; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"></rect></svg>Главная</a>
+    <a href="Accounts.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: {{t.muted}}; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M16 14.5h2"></path></svg>Счета</a>
+    <a href="AddExpense.dc.html" aria-label="Добавить трату" style="display: flex; justify-content: center; text-decoration: none">
+      <span style="width: 52px; height: 52px; margin-top: -4px; border-radius: 26px; background: {{t.accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </span></a>
+    <a href="Analytics.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: {{t.muted}}; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"></path></svg>Аналитика</a>
+    <a href="Goals.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: {{t.muted}}; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.8" fill="currentColor"></circle></svg>Цели</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#0D0E16', card: '#171925', text: '#EDEEF6', muted: '#A2A6BC', line: '#272A3A', track: '#272A3A', accent: '#9488FF', green: '#4CC38A', warn: '#F29A5E',
+          cat: { food: ['#9488FF', '#262246'], cafe: ['#F27BB3', '#3A1F30'], taxi: ['#4CC9D4', '#15343A'], home: ['#F0A657', '#3A2A17'], income: ['#4CC38A', '#15332A'], other: ['#A2A6BC', '#23263A'] } }
+      : { bg: '#F3F4F9', card: '#FFFFFF', text: '#15162B', muted: '#5F6378', line: '#E6E7F0', track: '#EDEEF4', accent: '#5847E0', green: '#0F7B55', warn: '#B4500A',
+          cat: { food: ['#5847E0', '#ECEAFD'], cafe: ['#B02E6E', '#FBE8F1'], taxi: ['#0A7280', '#E2F4F6'], home: ['#A85308', '#FCEFE2'], income: ['#0F7B55', '#E3F4EC'], other: ['#5F6378', '#EEEFF4'] } };
+    const op = (letter, name, meta, amount, cat, plus) => ({ letter, name, meta, amount, color: t.cat[cat][0], tint: t.cat[cat][1], amountColor: plus ? t.green : t.text });
+    const ops = [
+      op('С', 'Сільпо', 'Продукты · Сегодня, 18:40', '−1 248 ₴', 'food'),
+      op('U', 'Uklon', 'Транспорт · Сегодня, 09:12', '−186 ₴', 'taxi'),
+      op('A', 'Aroma Kava', 'Кафе · Вчера · Наличные', '−95 ₴', 'cafe'),
+      op('З', 'Зарплата', 'Доход · 25 нояб', '+42 000 ₴', 'income', true),
+      op('Е', 'Епіцентр', 'Дом · 24 нояб', '−2 340 ₴', 'home'),
+    ];
+    const b = (name, spent, limit, cat) => {
+      const p = spent / limit; const over = p >= 0.9;
+      const fmt = (n) => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+      return { name, pct: Math.min(100, Math.round(p * 100)) + '%', color: over ? t.warn : t.cat[cat][0], sumColor: over ? t.warn : t.muted, sum: fmt(spent) + ' / ' + fmt(limit) + ' ₴' };
+    };
+    const budgets = [b('Продукты', 8420, 10000, 'food'), b('Дом', 4900, 5000, 'home'), b('Кафе', 2310, 3000, 'cafe'), b('Транспорт', 1540, 2000, 'taxi')];
+    return { t, ops, budgets };
+  }
+}
+</script>
+</body>
+</html>

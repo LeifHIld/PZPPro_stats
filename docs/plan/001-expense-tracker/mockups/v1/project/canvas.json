@@ -1,0 +1,32 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-27T15:00:00Z"},
+  "title": "Трекер трат — макеты v1",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 1200, "title": "Главная"},
+    "Accounts.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Счета"},
+    "Analytics.dc.html": {"x": 940, "y": 0, "w": 390, "h": 1150, "title": "Аналитика"},
+    "Goals.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Цели"},
+    "Settings.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Настройки"},
+    "AddExpense.dc.html": {"x": 0, "y": 1600, "w": 390, "h": 844, "title": "Добавить трату"},
+    "Operation.dc.html": {"x": 470, "y": 1600, "w": 390, "h": 844, "title": "Операция: смена категории"},
+    "Onboarding.dc.html": {"x": 940, "y": 1600, "w": 390, "h": 844, "title": "Пусто: первый запуск"},
+    "Loading.dc.html": {"x": 1410, "y": 1600, "w": 390, "h": 844, "title": "Загрузка истории"},
+    "Error.dc.html": {"x": 1880, "y": 1600, "w": 390, "h": 844, "title": "Ошибка Monobank"},
+    "HomeDark.dc.html": {"x": 0, "y": 2900, "w": 390, "h": 1200, "title": "Главная — тёмная тема"},
+    "Names.dc.html": {"x": 470, "y": 2900, "w": 880, "h": 844, "title": "Название и иконка — 3 варианта"}
+  },
+  "order": [
+    "Main.dc.html", "Accounts.dc.html", "Analytics.dc.html", "Goals.dc.html", "Settings.dc.html",
+    "AddExpense.dc.html", "Operation.dc.html", "Onboarding.dc.html", "Loading.dc.html", "Error.dc.html",
+    "HomeDark.dc.html", "Names.dc.html"
+  ],
+  "notes": {
+    "t1": {"x": 0, "y": -300, "text": "Экраны (вкладки внизу)", "kind": "title1", "maxW": 2270},
+    "t2": {"x": 0, "y": 1300, "text": "Действия и состояния", "kind": "title1", "maxW": 2270},
+    "t3": {"x": 0, "y": 2600, "text": "Тёмная тема и название", "kind": "title1", "maxW": 1350}
+  },
+  "designSystems": []
+}

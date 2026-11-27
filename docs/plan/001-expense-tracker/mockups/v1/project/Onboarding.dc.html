@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Первый запуск</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5847E0}a:hover{color:#3F2FC0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 20px">
+  <div style="width: 64px; height: 64px; border-radius: 20px; background: #5847E0; display: flex; align-items: flex-end; justify-content: center; gap: 5px; padding-bottom: 16px; box-sizing: border-box" aria-hidden="true">
+    <span style="width: 7px; height: 14px; border-radius: 3px; background: #FFFFFF"></span>
+    <span style="width: 7px; height: 24px; border-radius: 3px; background: #FFFFFF"></span>
+    <span style="width: 7px; height: 32px; border-radius: 3px; background: #FFFFFF"></span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800; line-height: 1.15">Подключим Monobank</h1>
+    <p style="margin: 0; font-size: 15px; color: #5F6378; line-height: 1.45">Траты будут подтягиваться сами. Нужен личный токен — он даёт только чтение выписки.</p>
+  </div>
+
+  <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+    <li style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 12px; background: #ECEAFD; color: #3F2FC0; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span>Откройте <a href="#">api.monobank.ua</a> и войдите по QR-коду из приложения Monobank</span></li>
+    <li style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 12px; background: #ECEAFD; color: #3F2FC0; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span>Скопируйте токен</span></li>
+    <li style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 24px; height: 24px; border-radius: 12px; background: #ECEAFD; color: #3F2FC0; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0">3</span><span>Вставьте его сюда</span></li>
+  </ol>
+
+  <label style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 600; color: #5F6378">Токен Monobank</span>
+    <input type="text" placeholder="Вставьте токен" style="min-height: 52px; border-radius: 14px; border: 1px solid #D5D7E2; background: #FFFFFF; padding: 0 14px; font-family: Inter, sans-serif; font-size: 16px; color: #15162B; box-sizing: border-box">
+  </label>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 600; color: #5F6378">Загрузить историю за</span>
+    <div role="radiogroup" aria-label="Период истории" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+      <button role="radio" aria-checked="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; color: #5F6378">1 месяц</button>
+      <button role="radio" aria-checked="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; color: #5F6378">3 месяца</button>
+      <button role="radio" aria-checked="true" style="min-height: 40px; border: 0; border-radius: 10px; background: #ECEAFD; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #3F2FC0">6 месяцев</button>
+    </div>
+    <span style="font-size: 12px; color: #5F6378">6 месяцев грузятся около 6 минут — Monobank отдаёт по месяцу в минуту.</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <button style="min-height: 54px; border: 0; border-radius: 16px; background: #5847E0; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Подключить</button>
+    <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none">Пропустить — буду вносить траты вручную</a>
+    <p style="margin: 0; font-size: 12px; color: #5F6378; text-align: center; line-height: 1.4">Токен хранится только на этом iPhone и уходит только в Monobank.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

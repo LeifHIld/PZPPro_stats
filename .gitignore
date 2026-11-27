@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.claude/
+# фото экрана с личными вкладками — только локально
+docs/plan/*/reference/

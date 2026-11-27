@@ -1,0 +1,50 @@
+/* Цвета и шрифты — из макета M-001 (светлая тема; тёмная — задача R-19) */
+:root {
+  --bg: #F3F4F9;
+  --card: #FFFFFF;
+  --text: #15162B;
+  --muted: #5F6378;
+  --line: #E6E7F0;
+  --track: #EDEEF4;
+  --accent: #5847E0;
+  --accent-soft: #ECEAFD;
+  --green: #0F7B55;
+  --warn: #B4500A;
+  --font: Inter, system-ui, -apple-system, sans-serif;
+  --font-head: Manrope, Inter, system-ui, sans-serif;
+  --tabs-h: 64px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; }
+button { font: inherit; }
+
+#screen {
+  padding: calc(env(safe-area-inset-top) + 24px) 20px calc(var(--tabs-h) + env(safe-area-inset-bottom) + 24px);
+  max-width: 560px;
+  margin: 0 auto;
+  outline: none;
+}
+.screen-title { margin: 0 0 6px; font-family: var(--font-head); font-size: 28px; font-weight: 800; }
+.screen-note { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+/* Нижние вкладки: 4 раздела и «+» по центру */
+#tabs {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: calc(var(--tabs-h) + env(safe-area-inset-bottom));
+  padding: 8px 0 env(safe-area-inset-bottom);
+  background: var(--card); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start;
+}
+.tab {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-height: 44px; font-size: 11px; color: var(--muted); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.tab-add { display: flex; justify-content: center; -webkit-tap-highlight-color: transparent; }
+.tab-add span {
+  width: 52px; height: 52px; margin-top: -4px; border-radius: 26px;
+  background: var(--accent); color: #FFFFFF; display: flex; align-items: center; justify-content: center;
+}

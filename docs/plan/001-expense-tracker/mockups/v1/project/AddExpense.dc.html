@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Добавить трату</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #8D8FA0; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; top: 64px; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D5D7E2"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 16px; color: #5847E0; text-decoration: none">Отмена</a>
+      <h1 style="margin: 0; font-size: 17px; font-weight: 600">Новая операция</h1>
+      <span style="width: 56px"></span>
+    </div>
+
+    <div role="radiogroup" aria-label="Тип" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #F3F4F9; border-radius: 12px; padding: 4px">
+      <button role="radio" aria-checked="true" style="min-height: 36px; border: 0; border-radius: 9px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #15162B">Расход</button>
+      <button role="radio" aria-checked="false" style="min-height: 36px; border: 0; border-radius: 9px; background: transparent; font-family: Inter, sans-serif; font-size: 14px; color: #5F6378">Доход</button>
+    </div>
+
+    <label style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0">
+      <span style="font-size: 13px; color: #5F6378">Сумма</span>
+      <span style="font-family: Manrope, Inter, sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -0.02em">350<span style="display: inline-block; width: 2px; height: 40px; background: #5847E0; vertical-align: -4px; margin: 0 4px"></span>₴</span>
+    </label>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #5F6378">Счёт</div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button aria-pressed="true" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px solid #5847E0; background: #ECEAFD; color: #3F2FC0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Наличные · 1 200 ₴</button>
+        <button aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #E0E1EA; background: #FFFFFF; color: #15162B; font-family: Inter, sans-serif; font-size: 14px">ПриватБанк</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 600; color: #5F6378">Категория</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+          <button aria-pressed="{{c.pressed}}" style="min-height: 68px; border-radius: 14px; border: {{c.border}}; background: {{c.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px 2px; font-family: Inter, sans-serif; font-size: 12px; color: #15162B">
+            <span style="width: 28px; height: 28px; border-radius: 9px; background: {{c.tint}}; color: {{c.color}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{c.letter}}</span>{{c.name}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; background: #F3F4F9; border-radius: 14px; padding: 0 14px">
+      <label style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #E6E7F0; font-size: 15px; gap: 12px"><span>Комментарий</span><input type="text" value="Кофе и круассан" style="border: 0; background: transparent; text-align: right; font-family: Inter, sans-serif; font-size: 15px; color: #5F6378; min-width: 0; flex-grow: 1"></label>
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-size: 15px"><span>Дата</span><span style="color: #5F6378">Сегодня, 15:40</span></div>
+    </div>
+
+    <button style="margin-top: auto; min-height: 54px; border: 0; border-radius: 16px; background: #5847E0; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Сохранить</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sel = 'Кафе';
+    const raw = [
+      ['П', 'Продукты', '#5847E0', '#ECEAFD'], ['К', 'Кафе', '#B02E6E', '#FBE8F1'], ['Т', 'Транспорт', '#0A7280', '#E2F4F6'], ['Д', 'Дом', '#A85308', '#FCEFE2'],
+      ['О', 'Одежда', '#3B6FD4', '#E6EEFB'], ['З', 'Здоровье', '#0F7B55', '#E3F4EC'], ['П', 'Подарки', '#B4500A', '#FCEFE2'], ['…', 'Другое', '#5F6378', '#EEEFF4'],
+    ];
+    const cats = raw.map(([letter, name, color, tint]) => {
+      const on = name === sel;
+      return { letter, name, color, tint, pressed: on ? 'true' : 'false', border: on ? '1.5px solid #5847E0' : '1px solid #E6E7F0', bg: on ? '#F6F5FF' : '#FFFFFF' };
+    });
+    return { cats };
+  }
+}
+</script>
+</body>
+</html>

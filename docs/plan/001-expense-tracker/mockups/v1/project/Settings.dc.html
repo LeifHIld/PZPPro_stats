@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Настройки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5847E0}a:hover{color:#3F2FC0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 32px; display: flex; flex-direction: column; gap: 10px">
+    <a href="Main.dc.html" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5847E0; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Главная</a>
+    <h1 style="margin: 0 0 6px; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800">Настройки</h1>
+
+    <h2 style="margin: 6px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Monobank</h2>
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #EDEEF4">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 15px">Токен</div>
+          <div style="font-size: 12px; color: #5F6378; font-family: ui-monospace, Menlo, monospace">u3Fq••••••••••7Qx</div>
+        </div>
+        <span style="font-size: 12px; font-weight: 600; color: #0F7B55; background: #E3F4EC; padding: 4px 8px; border-radius: 8px">подключён</span>
+        <button style="min-height: 44px; border: 0; background: transparent; color: #5847E0; font-family: Inter, sans-serif; font-size: 15px">Заменить</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 50px; border-bottom: 1px solid #EDEEF4; font-size: 15px"><span>Последнее обновление</span><span style="color: #5F6378">сегодня, 14:32</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; min-height: 50px; font-size: 15px"><span>История загружена с</span><span style="color: #5F6378">1 июня 2026</span></div>
+    </div>
+
+    <h2 style="margin: 10px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Траты</h2>
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+      <a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 50px; border-bottom: 1px solid #EDEEF4; font-size: 15px; color: #15162B; text-decoration: none"><span>Категории</span><span style="color: #5F6378">12 ›</span></a>
+      <a href="#" style="display: flex; justify-content: space-between; align-items: center; min-height: 50px; font-size: 15px; color: #15162B; text-decoration: none"><span>Бюджет на месяц</span><span style="color: #5F6378">20 000 ₴ ›</span></a>
+    </div>
+
+    <h2 style="margin: 10px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Тема</h2>
+    <div role="radiogroup" aria-label="Тема" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+      <button role="radio" aria-checked="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: #5F6378; font-family: Inter, sans-serif; font-size: 14px">Светлая</button>
+      <button role="radio" aria-checked="true" style="min-height: 40px; border: 0; border-radius: 10px; background: #ECEAFD; color: #3F2FC0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Как в iPhone</button>
+      <button role="radio" aria-checked="false" style="min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: #5F6378; font-family: Inter, sans-serif; font-size: 14px">Тёмная</button>
+    </div>
+
+    <h2 style="margin: 10px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Данные</h2>
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 0 16px">
+      <button style="width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 50px; border: 0; border-bottom: 1px solid #EDEEF4; background: transparent; padding: 0; font-family: Inter, sans-serif; font-size: 15px; color: #5847E0"><span>Экспорт в файл</span><span style="color: #5F6378; font-size: 13px">последний 2 нояб</span></button>
+      <button style="width: 100%; display: flex; align-items: center; min-height: 50px; border: 0; background: transparent; padding: 0; font-family: Inter, sans-serif; font-size: 15px; color: #5847E0">Импорт из файла</button>
+    </div>
+    <p style="margin: 0 4px; font-size: 12px; color: #5F6378; line-height: 1.45">Все данные и токен хранятся только на этом iPhone. Делайте экспорт раз в месяц, чтобы ничего не потерять.</p>
+
+    <button style="margin-top: 6px; min-height: 50px; border: 0; border-radius: 18px; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 15px; color: #B42318">Отключить Monobank</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

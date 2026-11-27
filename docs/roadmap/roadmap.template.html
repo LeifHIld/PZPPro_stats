@@ -1,0 +1,934 @@
+<title>Роадмап Stats</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: одна колонка до 860px — шапка с прогрессом и вехами, вкладки, панель вкладки */
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #666666;
+  --subtle: #fafafa;
+  --subtle-2: #f2f2f2;
+  --border: #eaeaea;
+  --border-strong: #c9c9c9;
+  --accent: #0070f3;
+  --on-fg: #ffffff;
+  --ok: #0a7d33;      --ok-bg: #e8f7ed;
+  --warn: #9a5800;    --warn-bg: #fff4e0;
+  --bad: #d22f36;     --bad-bg: #fdecec;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a0a; --fg: #ededed; --muted: #a1a1a1; --subtle: #111111; --subtle-2: #1a1a1a;
+    --border: #2a2a2a; --border-strong: #454545; --accent: #3291ff; --on-fg: #0a0a0a;
+    --ok: #4cc970; --ok-bg: #0f2a18; --warn: #f5a524; --warn-bg: #2b1e06; --bad: #ff6166; --bad-bg: #2c1214;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0a0a; --fg: #ededed; --muted: #a1a1a1; --subtle: #111111; --subtle-2: #1a1a1a;
+  --border: #2a2a2a; --border-strong: #454545; --accent: #3291ff; --on-fg: #0a0a0a;
+  --ok: #4cc970; --ok-bg: #0f2a18; --warn: #f5a524; --warn-bg: #2b1e06; --bad: #ff6166; --bad-bg: #2c1214;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.app { max-width: 860px; margin: 0 auto; display: grid; gap: 24px; }
+h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; text-wrap: balance; font-weight: 600; }
+h1 { font-size: 28px; line-height: 1.15; }
+h2 { font-size: 20px; line-height: 1.25; }
+h3 { font-size: 16px; line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.lbl { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.id { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--subtle-2); border-radius: 4px; padding: 0 4px; }
+button, .btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- шапка ---------- */
+.top { display: grid; gap: 20px; }
+.top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 16px; }
+.top-row > div { display: grid; gap: 4px; min-width: 0; }
+.meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.progress { display: flex; align-items: center; gap: 16px; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.progress-num { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.progress-num span { font-size: 18px; color: var(--muted); margin-left: 1px; }
+.progress-body { flex: 1; display: grid; gap: 8px; min-width: 0; }
+.bar { height: 6px; background: var(--subtle-2); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--fg); border-radius: 99px; min-width: 2px; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.stage-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.stage-item .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.stage-item b { font-weight: 600; }
+.stage-item .gets { font-size: 14px; color: var(--muted); }
+.stage-item .count { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- вкладки ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { appearance: none; background: none; border: 0; color: var(--muted); padding: 10px 12px; cursor: pointer; font-size: 14px; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+.tab:hover { color: var(--fg); }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+.badge { font-family: var(--mono); font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--fg); color: var(--on-fg); display: inline-grid; place-items: center; font-variant-numeric: tabular-nums; }
+.badge.zero { background: var(--subtle-2); color: var(--muted); }
+.dbline { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); flex: none; }
+.dot.live { background: var(--ok); }
+.dot.slow { background: var(--warn); }
+.dot.off { background: var(--bad); }
+
+/* ---------- панели и карточки ---------- */
+.panel { display: grid; gap: 16px; }
+.card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.card-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.card-head h2, .card-head h3 { flex: 1 1 200px; min-width: 0; }
+.chip { font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--subtle-2); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.pager { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.pager span { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pager button { width: 40px; height: 36px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: var(--radius); cursor: pointer; font-size: 16px; }
+.pager button:disabled { opacity: 0.35; cursor: default; }
+.q-text { font-size: 16px; }
+.now { display: grid; gap: 6px; padding: 12px; border-radius: var(--radius); background: var(--subtle); border: 1px solid var(--border); min-width: 0; }
+.opts { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+.opts legend { padding: 0; margin-bottom: 8px; }
+.opt { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: grid; gap: 8px; cursor: pointer; min-width: 0; transition: border-color .12s; }
+.opt:hover { border-color: var(--border-strong); }
+.opt.is-picked { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
+.opt-head { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.opt-head input { margin: 3px 0 0; accent-color: var(--fg); flex: none; }
+.opt-title { font-weight: 500; }
+.opt-key { font-family: var(--mono); color: var(--muted); margin-right: 2px; }
+.rec { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ok); background: var(--ok-bg); border-radius: 4px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+.why { font-size: 13px; color: var(--muted); padding-left: 26px; }
+.opt .will { padding-left: 26px; display: grid; gap: 4px; min-width: 0; }
+textarea { width: 100%; font: inherit; font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; resize: vertical; min-height: 64px; }
+textarea:focus { border-color: var(--border-strong); outline: none; box-shadow: 0 0 0 3px var(--subtle-2); }
+.field { display: grid; gap: 6px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--border-strong); }
+.btn.primary { background: var(--fg); color: var(--on-fg); border-color: var(--fg); }
+.btn.primary:hover { opacity: .88; }
+.btn.ghost { border-color: transparent; color: var(--muted); padding: 0 8px; }
+.btn.ghost:hover { color: var(--fg); }
+.btn:disabled { opacity: .4; cursor: default; }
+.hint { font-size: 13px; color: var(--muted); }
+.empty { border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 28px 18px; text-align: center; display: grid; gap: 4px; }
+.empty b { font-weight: 600; }
+.resolved { display: grid; gap: 10px; justify-items: start; }
+.done-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.done-list li { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 2px; font-size: 14px; background: var(--subtle); }
+.done-list .t { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.done-list .a { color: var(--muted); }
+.done-list details { margin-top: 6px; }
+.done-list details .doc, .done-list details .mock { margin-top: 8px; background: var(--bg); }
+.arch { display: grid; gap: 10px; }
+.arch h2 { font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
+.arch h2 .count { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+.stage-item.stage-done { border-style: dashed; }
+.idea-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.idea { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
+.idea-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.done-list .idea-text { font-size: 14px; }
+.idea-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.idea-meta .grow { flex: 1; }
+.btn.ghost.danger { color: var(--bad); }
+.answer { display: grid; gap: 2px; font-size: 14px; padding: 10px 12px; border-radius: var(--radius); background: var(--subtle); border: 1px solid var(--border); overflow-wrap: anywhere; }
+
+/* план — документ внутри карточки */
+.doc { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; font-size: 14px; background: var(--subtle); min-width: 0; overflow-wrap: anywhere; }
+.doc h3 { font-size: 15px; }
+.doc h4 { font-size: 14px; margin-top: 6px; }
+.doc ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.doc blockquote { margin: 0; padding: 4px 0 4px 12px; border-left: 2px solid var(--border-strong); color: var(--muted); }
+
+/* макет внутри карточки */
+.mock { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.opts.variants { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+
+/* задачи */
+.stage { display: grid; gap: 12px; }
+.stage-head { display: grid; gap: 2px; padding-top: 4px; }
+.stage-head .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.task-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.task-head h3 { flex: 1 1 200px; min-width: 0; }
+.pill { font-family: var(--mono); font-size: 11px; font-weight: 500; border-radius: 99px; padding: 1px 8px; white-space: nowrap; background: var(--subtle-2); color: var(--muted); }
+.pill.st-progress { background: var(--fg); color: var(--on-fg); }
+.pill.st-testing { background: var(--warn-bg); color: var(--warn); }
+.pill.st-done { background: var(--ok-bg); color: var(--ok); }
+.pill.st-blocked { background: var(--bad-bg); color: var(--bad); }
+.kv { display: grid; gap: 2px; font-size: 14px; }
+.deps { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dep { font-family: var(--mono); font-size: 11px; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+.dep.wait { border-color: transparent; background: var(--warn-bg); color: var(--warn); }
+.dep.ok { border-color: transparent; background: var(--ok-bg); color: var(--ok); }
+details { font-size: 14px; }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+details[open] summary { margin-bottom: 6px; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.check input { accent-color: var(--fg); }
+
+/* ---------- картинки решений (vz-*) ---------- */
+.vz-frame { overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+.vz-screen { display: grid; gap: 6px; width: max-content; min-width: min(100%, 280px); max-width: none; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 10px 12px; font-size: 13px; }
+.vz-screen[data-title]::before { content: attr(data-title); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.vz-row { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.vz-chip { font-size: 11px; color: var(--muted); background: var(--subtle-2); border: 1px solid var(--border); border-radius: 99px; padding: 0 7px; white-space: nowrap; }
+.vz-flag { font-size: 12px; font-weight: 500; color: var(--bad); background: var(--bad-bg); border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+.vz-muted { color: var(--muted); }
+.vz-new { background: var(--ok-bg); border-radius: 4px; padding: 1px 6px; }
+.vz-new:not(tr)::after { content: "NEW"; font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: .06em; color: var(--ok); margin-left: 6px; }
+.vz-gone { text-decoration: line-through; color: var(--muted); }
+.vz-note { font-size: 11px; color: var(--muted); white-space: normal; }
+.vz-days { display: grid; gap: 4px; width: max-content; min-width: min(100%, 280px); }
+.vz-day { position: relative; padding: 6px 10px 6px 92px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: var(--bg); white-space: nowrap; }
+.vz-day::before { content: attr(data-date); position: absolute; left: 10px; top: 7px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.vz-day.is-today { border-color: var(--fg); }
+.vz-table { border-collapse: collapse; font-size: 13px; }
+.vz-table th, .vz-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; white-space: nowrap; }
+.vz-table th { font-weight: 500; color: var(--muted); background: var(--subtle); }
+tr.vz-new td { background: var(--ok-bg); }
+tr.vz-gone td { text-decoration: line-through; color: var(--muted); }
+
+.foot { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--on-fg); padding: 10px 16px; border-radius: var(--radius); font-size: 14px; max-width: calc(100% - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.18); z-index: 20; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 24px; }
+  .card { padding: 14px; }
+  .why, .opt .will { padding-left: 0; }
+  .progress-num { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app" id="app">
+  <header class="top" id="top"></header>
+  <div>
+    <nav class="tabs" role="tablist" id="tabs" aria-label="Разделы"></nav>
+  </div>
+  <p class="dbline" id="dbline"><span class="dot"></span><span>Подключаю сохранение ответов…</span></p>
+  <main class="panel" id="panel" role="tabpanel"></main>
+  <p class="foot" id="foot"></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script id="rm-data" type="application/json">__ROADMAP_DATA__</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= данные из сборки ================= */
+  var RAW = {};
+  try { RAW = JSON.parse(document.getElementById('rm-data').textContent); } catch (e) { RAW = {}; }
+  var RM = parseRoadmap(RAW.roadmap || '');
+  var PLANS_MD = RAW.plans || {};
+  var MOCKS = RAW.mockups || {};
+
+  var TABS = [
+    { id: 'questions', name: 'Вопросы' },
+    { id: 'plans', name: 'Планы' },
+    { id: 'design', name: 'Дизайн' },
+    { id: 'mockups', name: 'Макеты' },
+    { id: 'tasks', name: 'Задачи' },
+    { id: 'ideas', name: 'Доработки' },
+    { id: 'archive', name: 'Архив' }
+  ];
+  var STATUS = {
+    'planned': ['Запланирована', ''],
+    'in progress': ['В работе', 'st-progress'],
+    'testing': ['Проверяется', 'st-testing'],
+    'done': ['Готово', 'st-done'],
+    'blocked': ['Ждёт решения', 'st-blocked']
+  };
+
+  var state = {
+    tab: 'questions', qIdx: null,
+    drafts: {}, picks: {},
+    db: null, dbStatus: 'connecting', live: {},
+    choices: {}, approvals: {}, todos: {}, ideas: {},
+    editIdea: null, confirmDel: null,
+    busy: false, renderPending: false
+  };
+  try { var t = localStorage.getItem('rm-tab'); if (t && TABS.some(function (x) { return x.id === t; })) state.tab = t; } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ================= разбор roadmap.md ================= */
+  function splitDash(s) {
+    var i = s.indexOf(' — ');
+    return i < 0 ? [s.trim(), ''] : [s.slice(0, i).trim(), s.slice(i + 3).trim()];
+  }
+  function parseRoadmap(md) {
+    var lines = md.replace(/\r/g, '').split('\n');
+    var rm = { title: '', updated: '', decisions: [], designs: [], plans: [], mockups: [], stages: [] };
+    var section = null, cur = null, stage = null, task = null, bind = null, m;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^```/.test(line)) {
+        var lang = line.slice(3).trim(), buf = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        if (lang === 'html' && bind) bind.html = buf.join('\n');
+        bind = null;
+        continue;
+      }
+      if (!line.trim()) continue;
+      bind = null;
+      if ((m = line.match(/^# (.+)/))) { rm.title = m[1].replace(/^Роадмап:\s*/, '').trim(); continue; }
+      if ((m = line.match(/^Обновлено:\s*([^·]+)/))) { rm.updated = m[1].trim(); continue; }
+      if ((m = line.match(/^## (.+)/))) {
+        var h = m[1].trim(); cur = null; task = null;
+        if (/^Ждёт вашего решения/i.test(h)) section = 'decisions';
+        else if (/^Планы/i.test(h)) section = 'plans';
+        else if (/^Дизайн/i.test(h)) section = 'design';
+        else if (/^Макеты/i.test(h)) section = 'mockups';
+        else if ((m = h.match(/^Этап\s+([^.\s]+)\.\s*(.+)$/))) {
+          var sp = splitDash(m[2]);
+          stage = { key: m[1], name: sp[0], gets: sp[1], tasks: [] };
+          rm.stages.push(stage); section = 'stage';
+        } else section = null;
+        continue;
+      }
+      if ((m = line.match(/^### ([A-ZА-Я]-\d+)\s*·\s*(.+)/))) {
+        if (section === 'decisions') { cur = { id: m[1], title: m[2].trim(), question: '', now: null, options: [], resolved: '' }; rm.decisions.push(cur); }
+        else if (section === 'design') { cur = { id: m[1], title: m[2].trim(), question: '', now: null, options: [], resolved: '', design: true }; rm.designs.push(cur); }
+        else if (section === 'stage') { task = { id: m[1], title: m[2].trim(), f: {} }; stage.tasks.push(task); }
+        continue;
+      }
+      if (section === 'decisions' && cur) {
+        if ((m = line.match(/^Вопрос:\s*(.*)/))) { cur.question = m[1]; continue; }
+        if ((m = line.match(/^Сейчас:\s*(.*)/))) { cur.now = { label: m[1], html: '' }; bind = cur.now; continue; }
+        if ((m = line.match(/^Решено:\s*(.*)/))) { cur.resolved = m[1]; continue; }
+        if ((m = line.match(/^- ([а-яёa-z])\)\s*(.+)/i))) {
+          var text = m[2], rec = text.match(/\(рекомендую\s*(?:[—–-]\s*)?([^)]*)\)/i);
+          var o = { key: m[1].toLowerCase(), label: text.replace(/\s*\(рекомендую[^)]*\)/i, '').trim(), rec: !!rec, why: rec ? rec[1].trim() : '', html: '' };
+          cur.options.push(o); bind = o; continue;
+        }
+        continue;
+      }
+      // Дизайн: варианты — готовые экраны (HTML-файлы), выбор сохраняется как ответ на вопрос (choices/G-NNN)
+      if (section === 'design' && cur) {
+        if ((m = line.match(/^Вопрос:\s*(.*)/))) { cur.question = m[1]; continue; }
+        if ((m = line.match(/^Решено:\s*(.*)/))) { cur.resolved = m[1]; continue; }
+        if ((m = line.match(/^- ([а-яёa-z])\)\s*(.+?)\s+—\s+(\S+\.html)\s*$/i))) {
+          var dt = m[2], drec = dt.match(/\(рекомендую\s*(?:[—–-]\s*)?([^)]*)\)/i);
+          cur.options.push({ key: m[1].toLowerCase(), label: dt.replace(/\s*\(рекомендую[^)]*\)/i, '').trim(), rec: !!drec,
+            why: drec ? drec[1].trim() : '', html: '', ref: m[3] });
+        }
+        continue;
+      }
+      if ((section === 'plans' || section === 'mockups') && (m = line.match(/^- ([PM]-\d+)\s*·\s*(.+?)\s*·\s*(v\d+)\s*—\s*(\S+)(.*)$/))) {
+        // «· одобрен …» после ссылки — одобрение, записанное в roadmap.md
+        rm[section].push({ id: m[1], title: m[2], version: m[3], ref: m[4], okNote: /одобрен/i.test(m[5]) ? m[5].replace(/^\s*·\s*/, '').trim() : '' });
+        continue;
+      }
+      if (section === 'stage' && task && (m = line.match(/^- ([^:]+):\s*(.*)/))) { task.f[m[1].trim()] = m[2].trim(); continue; }
+    }
+    return rm;
+  }
+
+  /* ================= безопасность картинок ================= */
+  var OK_TAGS = { DIV: 1, SPAN: 1, P: 1, B: 1, STRONG: 1, I: 1, EM: 1, S: 1, SMALL: 1, BR: 1, UL: 1, OL: 1, LI: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1, CODE: 1 };
+  var DROP_TAGS = { SCRIPT: 1, STYLE: 1, IFRAME: 1, FRAME: 1, OBJECT: 1, EMBED: 1, LINK: 1, META: 1, BASE: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, BUTTON: 1, TEXTAREA: 1, SELECT: 1, IMG: 1, PICTURE: 1, VIDEO: 1, AUDIO: 1, SOURCE: 1, CANVAS: 1 };
+  var OK_ATTRS = { 'class': 1, 'data-title': 1, 'data-date': 1, 'colspan': 1, 'rowspan': 1 };
+  function cleanNode(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+      if (ch.nodeType === 1) {
+        var tag = ch.tagName.toUpperCase();
+        if (DROP_TAGS[tag]) { ch.remove(); return; }
+        cleanNode(ch);
+        if (!OK_TAGS[tag]) { ch.replaceWith.apply(ch, Array.prototype.slice.call(ch.childNodes)); return; }
+        Array.prototype.slice.call(ch.attributes).forEach(function (a) { if (!OK_ATTRS[a.name.toLowerCase()]) ch.removeAttribute(a.name); });
+      } else if (ch.nodeType !== 3) ch.remove();
+    });
+  }
+  function sanitize(html) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = html || '';
+    cleanNode(tpl.content);
+    var box = document.createElement('div');
+    box.appendChild(tpl.content);
+    return box.innerHTML;
+  }
+  function frame(html) { return html ? '<div class="vz-frame">' + sanitize(html) + '</div>' : ''; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ================= маленький markdown для планов ================= */
+  function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function mdToHtml(md) {
+    var out = [], para = [], list = [], quote = [];
+    function flush() {
+      if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = []; }
+      if (list.length) { out.push('<ul>' + list.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>'); list = []; }
+      if (quote.length) { out.push('<blockquote>' + inline(quote.join(' ')) + '</blockquote>'); quote = []; }
+    }
+    md.replace(/\r/g, '').split('\n').forEach(function (line) {
+      var m;
+      if (!line.trim()) { flush(); return; }
+      if ((m = line.match(/^#\s+(.+)/))) { flush(); out.push('<h3>' + inline(m[1]) + '</h3>'); return; }
+      if ((m = line.match(/^#{2,}\s+(.+)/))) { flush(); out.push('<h4>' + inline(m[1]) + '</h4>'); return; }
+      if ((m = line.match(/^>\s?(.*)/))) { if (para.length || list.length) flush(); quote.push(m[1]); return; }
+      if ((m = line.match(/^\s*[-*]\s+(.+)/))) { if (para.length || quote.length) flush(); list.push(m[1]); return; }
+      if (list.length && /^\s{2,}\S/.test(line)) { list[list.length - 1] += ' ' + line.trim(); return; }
+      if (list.length || quote.length) flush();
+      para.push(line.trim());
+    });
+    flush();
+    return out.join('');
+  }
+
+  /* ================= состояние элементов ================= */
+  // Ответ на вопрос: сначала со страницы (он мог поменяться), иначе — записанный в roadmap.md.
+  function answerOf(d) {
+    var c = state.choices[d.id];
+    if (c) {
+      var text, key = '';
+      if (c.option && c.option !== 'свой') {
+        var o = d.options.filter(function (x) { return x.key === c.option; })[0];
+        key = c.option;
+        text = c.option + ') ' + (o ? o.label : '');
+        if (c.comment) text += ' · «' + c.comment + '»';
+      } else text = 'Свой ответ: «' + (c.custom || '') + '»';
+      return { src: 'page', key: key, text: text };
+    }
+    if (d.resolved) {
+      var m = d.resolved.match(/^([а-яёa-z])\)/i);
+      return { src: 'md', key: m ? m[1].toLowerCase() : '', text: d.resolved };
+    }
+    return null;
+  }
+  function decisionById(id) { return RM.decisions.concat(RM.designs).filter(function (x) { return x.id === id; })[0]; }
+  function planItems() {
+    return RM.plans.map(function (p) {
+      var md = PLANS_MD[p.ref] || '';
+      return Object.assign({ kind: 'plan', md: md, okInFile: /^Статус:\s*одобрен/im.test(md) }, p);
+    });
+  }
+  function mockItems() { return RM.mockups.map(function (m) { return Object.assign({ kind: 'mockup', okInFile: !!m.okNote }, m); }); }
+  // Макет может быть холстом-артефактом (ссылка claude.ai), а не файлом в проекте
+  function mockLink(ref) {
+    return /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9_-]+$/.test(ref)
+      ? '<a class="hint" href="' + esc(ref) + '" target="_blank" rel="noopener">Открыть холст с макетами ↗</a>' : '';
+  }
+  function verdictOf(item) {
+    var a = state.approvals[item.id];
+    if (a && a.version === item.version) {
+      return a.verdict === 'ok'
+        ? { pending: false, kind: 'ok', label: 'Одобрено', text: 'Одобрено' + (a.comment ? ' · «' + a.comment + '»' : '') }
+        : { pending: false, kind: 'changes', label: 'Нужны правки', text: 'Нужны правки' + (a.comment ? ': «' + a.comment + '»' : '') };
+    }
+    if (item.okInFile) return { pending: false, kind: 'ok', label: 'Одобрено', text: 'Одобрено (записано в плане)' };
+    return { pending: true, kind: 'wait', label: 'Ждёт ответа', text: '' };
+  }
+  function allTasks() { return RM.stages.reduce(function (acc, s) { return acc.concat(s.tasks); }, []); }
+  function statusKey(t) {
+    var st = (t.f['Статус'] || 'Planned').toLowerCase();
+    var todo = state.todos[t.id];
+    if (todo && todo.done === true) return 'done';
+    return STATUS[st] ? st : 'planned';
+  }
+  function isDone(t) { return statusKey(t) === 'done'; }
+  // В архиве: отвеченные вопросы, одобренные планы и макеты, сделанные задачи. Остальное — в работе.
+  function isApproved(item) { return verdictOf(item).kind === 'ok'; }
+  function openDecisions() { return RM.decisions.filter(function (d) { return !answerOf(d); }); }
+  function openDesigns() { return RM.designs.filter(function (d) { return !answerOf(d); }); }
+  // Доработки — записи владельца в базе страницы: status new (новая) | taken (Claude взял в работу) | done (сделано).
+  function ideaList(filter) {
+    return Object.keys(state.ideas).map(function (id) { return Object.assign({ id: id }, state.ideas[id]); })
+      .filter(filter).sort(function (a, b) { return (b.at || '').localeCompare(a.at || ''); });
+  }
+  function ideaOpen(i) { return i.status !== 'done'; }
+  function counts() {
+    var archived = RM.decisions.concat(RM.designs).filter(function (d) { return !!answerOf(d); }).length +
+      planItems().concat(mockItems()).filter(isApproved).length + allTasks().filter(isDone).length +
+      ideaList(function (i) { return !ideaOpen(i); }).length;
+    return {
+      questions: openDecisions().length,
+      plans: planItems().filter(function (p) { return verdictOf(p).pending; }).length,
+      design: openDesigns().length,
+      mockups: mockItems().filter(function (p) { return verdictOf(p).pending; }).length,
+      tasks: allTasks().filter(function (t) { return !isDone(t); }).length,
+      ideas: ideaList(ideaOpen).length,
+      archive: archived
+    };
+  }
+  function canSave() { return !!state.db && state.dbStatus !== 'off' && state.dbStatus !== 'error'; }
+
+  /* ================= отрисовка ================= */
+  function renderTop() {
+    var tasks = allTasks(), done = tasks.filter(isDone).length;
+    var pct = tasks.length ? Math.round(done * 100 / tasks.length) : 0;
+    var active = RM.stages.filter(function (s) { return s.tasks.some(function (t) { return !isDone(t); }); });
+    var finished = RM.stages.length - active.length;
+    var stages = active.map(function (s) {
+      var d = s.tasks.filter(isDone).length;
+      var gets = s.gets ? s.gets.charAt(0).toUpperCase() + s.gets.slice(1) : '';
+      return '<li class="stage-item"><div class="row"><span class="lbl">Этап ' + esc(s.key) + '</span><span class="count">' + d + ' из ' + s.tasks.length + '</span></div>' +
+        '<b>' + esc(s.name) + '</b>' + (gets ? '<span class="gets">Вы получите: ' + esc(gets) + '</span>' : '') + '</li>';
+    }).join('');
+    if (finished) stages += '<li class="stage-item stage-done"><span class="lbl">Завершено</span><b>' + finished + ' ' +
+      (finished === 1 ? 'этап' : finished < 5 ? 'этапа' : 'этапов') + '</b><span class="gets">Они во вкладке «Архив».</span></li>';
+    $('top').innerHTML =
+      '<div class="top-row"><div><span class="lbl">Роадмап</span><h1>' + esc(RM.title || 'Проект') + '</h1></div>' +
+      '<span class="meta">Обновлено ' + esc(RM.updated || '—') + '</span></div>' +
+      '<div class="progress"><div class="progress-num">' + pct + '<span>%</span></div><div class="progress-body">' +
+      '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="muted">Готово ' + done + ' из ' + tasks.length + ' задач</span></div></div>' +
+      (stages ? '<ol class="stages">' + stages + '</ol>' : '');
+  }
+
+  function renderTabs() {
+    var c = counts();
+    $('tabs').innerHTML = TABS.map(function (t) {
+      var n = c[t.id];
+      var quiet = !n || t.id === 'archive' || t.id === 'ideas';  // ничего не ждут от вас — серый счётчик
+      return '<button class="tab" role="tab" id="tab-' + t.id + '" aria-selected="' + (state.tab === t.id) + '" data-tab="' + t.id + '">' +
+        esc(t.name) + '<span class="badge' + (quiet ? ' zero' : '') + '">' + n + '</span></button>';
+    }).join('');
+    $('panel').setAttribute('aria-labelledby', 'tab-' + state.tab);
+  }
+
+  function renderDbLine() {
+    var map = {
+      connecting: ['', 'Подключаю сохранение ответов…'],
+      live: ['live', 'Ответы сохраняются. Claude перенесёт их в роадмап в начале следующей работы.'],
+      slow: ['slow', 'Сохранённые ответы пока не загрузились. Можно отвечать — запишется, когда связь появится.'],
+      off: ['off', 'Ответы здесь не сохраняются: откройте страницу в Claude, войдя в свой аккаунт. Или ответьте в чате.'],
+      error: ['off', 'Связь с базой ответов прервалась. Обновите страницу или ответьте в чате.']
+    };
+    var v = map[state.dbStatus] || map.connecting;
+    $('dbline').innerHTML = '<span class="dot ' + v[0] + '"></span><span>' + esc(v[1]) + '</span>';
+  }
+
+  function empty(title, text) { return '<div class="empty"><b>' + esc(title) + '</b><span class="muted">' + esc(text) + '</span></div>'; }
+  function pill(kind, text) {
+    return '<span class="pill ' + ({ ok: 'st-done', changes: 'st-blocked', wait: 'st-testing' }[kind] || '') + '">' + esc(text) + '</span>';
+  }
+  function answerBox(label, text) {
+    return '<div class="answer"><span class="lbl">' + esc(label) + '</span><span>' + esc(text) + '</span></div>';
+  }
+
+  function renderQuestions() {
+    var list = openDecisions();  // отвеченные — в архиве
+    var html = '';
+    if (!list.length) html += empty('Открытых вопросов нет', 'Отвеченные — во вкладке «Архив». Новый вопрос появится здесь.');
+    else {
+      state.qIdx = Math.min(Math.max(state.qIdx || 0, 0), list.length - 1);
+      var d = list[state.qIdx], a = answerOf(d);
+      var pick = state.picks[d.id] || (a ? a.key : ''), draft = state.drafts['q:' + d.id] || '';
+      html += '<div class="pager"><button data-act="prev" aria-label="Предыдущий вопрос"' + (state.qIdx === 0 ? ' disabled' : '') + '>←</button>' +
+        '<span>' + (state.qIdx + 1) + ' из ' + list.length + '</span>' +
+        '<button data-act="next" aria-label="Следующий вопрос"' + (state.qIdx === list.length - 1 ? ' disabled' : '') + '>→</button></div>';
+      html += '<article class="card"><div class="card-head"><span class="id">' + esc(d.id) + '</span><h2>' + esc(d.title) + '</h2>' +
+        pill(a ? 'ok' : 'wait', a ? 'Отвечено' : 'Ждёт ответа') + '</div>';
+      if (a) html += answerBox(a.src === 'md' ? 'Ваш ответ (записан в роадмапе)' : 'Ваш ответ', a.text);
+      if (d.question) html += '<p class="q-text">' + esc(d.question) + '</p>';
+      if (d.now) html += '<div class="now"><span class="lbl">Сейчас</span>' + (d.now.label ? '<p>' + esc(d.now.label) + '</p>' : '') + frame(d.now.html) + '</div>';
+      html += '<fieldset class="opts"><legend class="lbl">Варианты</legend>' + d.options.map(function (o) {
+        var id = 'o-' + d.id + '-' + o.key;
+        return '<div class="opt' + (pick === o.key ? ' is-picked' : '') + '" data-opt="' + esc(d.id) + '" data-key="' + esc(o.key) + '">' +
+          '<label class="opt-head" for="' + id + '"><input type="radio" id="' + id + '" name="pick-' + esc(d.id) + '" value="' + esc(o.key) + '" data-q="' + esc(d.id) + '"' + (pick === o.key ? ' checked' : '') + '>' +
+          '<span class="opt-title"><span class="opt-key">' + esc(o.key) + ')</span> ' + esc(o.label) + (o.rec ? '<span class="rec">рекомендую</span>' : '') + '</span></label>' +
+          (o.why ? '<span class="why">' + esc(o.why.charAt(0).toUpperCase() + o.why.slice(1)) + '</span>' : '') +
+          (o.html ? '<div class="will"><span class="lbl">Будет так</span>' + frame(o.html) + '</div>' : '') + '</div>';
+      }).join('') + '</fieldset>';
+      html += '<div class="field"><label class="lbl" for="c-' + esc(d.id) + '">Комментарий</label>' +
+        '<textarea id="c-' + esc(d.id) + '" data-draft="q:' + esc(d.id) + '" rows="2" placeholder="Можно ответить только комментарием, без выбора">' + esc(draft) + '</textarea></div>';
+      html += '<div class="actions"><button class="btn primary" data-act="answer" data-id="' + esc(d.id) + '" data-needs="q:' + esc(d.id) + '"' +
+        ((!pick && !draft.trim()) || !canSave() || state.busy ? ' disabled' : '') + '>' + (a ? 'Изменить ответ' : 'Сохранить ответ') + '</button>' +
+        (!canSave() ? '<span class="hint">Сохранение недоступно — ответьте в чате</span>' : '') + '</div></article>';
+    }
+    $('panel').innerHTML = html;
+  }
+
+  // «Дизайн»: варианты экрана рядом, выбор одного + комментарий (сохраняется в choices/G-NNN, как ответ на вопрос)
+  function renderDesign() {
+    var list = openDesigns();  // выбранные — в архиве
+    if (!list.length) {
+      $('panel').innerHTML = empty('Вариантов дизайна нет', 'Выбранные — во вкладке «Архив». Новые варианты появятся здесь.');
+      return;
+    }
+    $('panel').innerHTML = list.map(function (d) {
+      var a = answerOf(d), pick = state.picks[d.id] || (a ? a.key : ''), draft = state.drafts['q:' + d.id] || '';
+      var html = '<article class="card"><div class="card-head"><span class="id">' + esc(d.id) + '</span><h2>' + esc(d.title) + '</h2>' +
+        pill('wait', 'Ждёт выбора') + '</div>';
+      if (d.question) html += '<p class="q-text">' + esc(d.question) + '</p>';
+      html += '<fieldset class="opts variants"><legend class="lbl">Варианты</legend>' + d.options.map(function (o) {
+        var id = 'o-' + d.id + '-' + o.key;
+        return '<div class="opt variant' + (pick === o.key ? ' is-picked' : '') + '" data-opt="' + esc(d.id) + '" data-key="' + esc(o.key) + '">' +
+          '<label class="opt-head" for="' + id + '"><input type="radio" id="' + id + '" name="pick-' + esc(d.id) + '" value="' + esc(o.key) + '" data-q="' + esc(d.id) + '"' + (pick === o.key ? ' checked' : '') + '>' +
+          '<span class="opt-title"><span class="opt-key">' + esc(o.key) + ')</span> ' + esc(o.label) + (o.rec ? '<span class="rec">рекомендую</span>' : '') + '</span></label>' +
+          (o.why ? '<span class="why">' + esc(o.why.charAt(0).toUpperCase() + o.why.slice(1)) + '</span>' : '') +
+          (MOCKS[o.ref] ? '<div class="mock" data-mock="' + esc(o.ref) + '"></div>' : empty('Файл варианта не найден', o.ref + ' — пересоберите страницу')) +
+          '</div>';
+      }).join('') + '</fieldset>';
+      html += '<div class="field"><label class="lbl" for="c-' + esc(d.id) + '">Комментарий</label>' +
+        '<textarea id="c-' + esc(d.id) + '" data-draft="q:' + esc(d.id) + '" rows="2" placeholder="Например: беру б, но с календарём из в">' + esc(draft) + '</textarea></div>';
+      html += '<div class="actions"><button class="btn primary" data-act="answer" data-id="' + esc(d.id) + '" data-needs="q:' + esc(d.id) + '"' +
+        ((!pick && !draft.trim()) || !canSave() || state.busy ? ' disabled' : '') + '>Выбрать вариант</button>' +
+        (!canSave() ? '<span class="hint">Сохранение недоступно — ответьте в чате</span>' : '') + '</div></article>';
+      return html;
+    }).join('');
+  }
+
+  function approvalCard(item) {
+    var key = (item.kind === 'plan' ? 'p:' : 'm:') + item.id, draft = state.drafts[key] || '';
+    var okLabel = item.kind === 'plan' ? 'План ок' : 'Дизайн ок';
+    var v = verdictOf(item);
+    var html = '<article class="card"><div class="card-head"><span class="id">' + esc(item.id) + '</span><h2>' + esc(item.title) + '</h2><span class="chip">' + esc(item.version) + '</span>' +
+      pill(v.kind, v.label) + '</div>';
+    if (!v.pending) html += answerBox('Ваш ответ', v.text);
+    if (item.kind === 'plan') {
+      html += item.md ? '<div class="doc">' + mdToHtml(item.md) + '</div>' : empty('Файл плана не найден', item.ref + ' — пересоберите страницу');
+      html += '<span class="hint">Файл: <code>' + esc(item.ref) + '</code></span>';
+    } else {
+      html += MOCKS[item.ref] ? '<div class="mock" data-mock="' + esc(item.ref) + '"></div>'
+        : (mockLink(item.ref) || empty('Файл макета не найден', item.ref + ' — пересоберите страницу'));
+    }
+    html += '<div class="field"><label class="lbl" for="c-' + esc(item.id) + '">Комментарий</label>' +
+      '<textarea id="c-' + esc(item.id) + '" data-draft="' + key + '" rows="2" placeholder="Что поменять (для «Нужны правки»)">' + esc(draft) + '</textarea></div>' +
+      '<div class="actions"><button class="btn primary" data-act="approve" data-verdict="ok" data-kind="' + item.kind + '" data-id="' + esc(item.id) + '"' + (!canSave() || state.busy ? ' disabled' : '') + '>' + okLabel + '</button>' +
+      '<button class="btn" data-act="approve" data-verdict="changes" data-kind="' + item.kind + '" data-id="' + esc(item.id) + '"' + (!canSave() || state.busy ? ' disabled' : '') + '>Нужны правки</button>' +
+      (!canSave() ? '<span class="hint">Сохранение недоступно — ответьте в чате</span>' : '') + '</div></article>';
+    return html;
+  }
+  function renderApprovals(sec, items, emptyTitle, emptyText) {
+    var active = items.filter(function (i) { return !isApproved(i); });  // одобренные — в архиве
+    $('panel').innerHTML = active.length ? active.map(approvalCard).join('') : empty(emptyTitle, emptyText);
+  }
+
+  function depChip(tok) {
+    tok = tok.trim();
+    if (!tok || tok === '—' || tok === '-') return '';
+    var d = decisionById(tok);
+    if (d) return answerOf(d) ? '<span class="dep ok">' + esc(tok) + ' · решено</span>' : '<span class="dep wait">' + esc(tok) + ' · ждёт ответа</span>';
+    var p = planItems().concat(mockItems()).filter(function (x) { return x.id === tok; })[0];
+    if (p) return verdictOf(p).pending ? '<span class="dep wait">' + esc(tok) + ' · ждёт одобрения</span>' : '<span class="dep ok">' + esc(tok) + ' · рассмотрен</span>';
+    var t = allTasks().filter(function (x) { return x.id === tok; })[0];
+    if (t) return isDone(t) ? '<span class="dep ok">' + esc(tok) + ' · готово</span>' : '<span class="dep">' + esc(tok) + '</span>';
+    return '<span class="dep">' + esc(tok) + '</span>';
+  }
+  function taskCard(t) {
+    var sk = statusKey(t), st = STATUS[sk], f = t.f;
+    var deps = (f['Зависит от'] || '').split(/,\s*/).map(depChip).join('');
+    var extra = '';
+    if (f['Файлы'] && f['Файлы'] !== '—') extra += '<div class="kv"><span class="lbl">Файлы</span><span>' + inline(f['Файлы']) + '</span></div>';
+    if (f['Проверка']) extra += '<div class="kv"><span class="lbl">Проверка</span><span>' + inline(f['Проверка']) + '</span></div>';
+    return '<article class="task"><div class="task-head"><span class="id">' + esc(t.id) + '</span><h3>' + esc(t.title) + '</h3><span class="pill ' + st[1] + '">' + st[0] + '</span></div>' +
+      (f['Зачем'] ? '<p>' + inline(f['Зачем'].charAt(0).toUpperCase() + f['Зачем'].slice(1)) + '</p>' : '') +
+      (f['Готово, когда'] ? '<div class="kv"><span class="lbl">Готово, когда</span><span>' + inline(f['Готово, когда']) + '</span></div>' : '') +
+      (deps ? '<div class="deps"><span class="lbl">Зависит от</span>' + deps + '</div>' : '') +
+      (extra ? '<details><summary>Файлы и проверка</summary><div style="display:grid;gap:8px">' + extra + '</div></details>' : '') +
+      '<label class="check"><input type="checkbox" data-todo="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') +
+      (!canSave() || state.busy || (t.f['Статус'] || '').toLowerCase() === 'done' ? ' disabled' : '') + '> ' + (isDone(t) ? 'Сделана' : 'Отметить сделанной') + '</label>' +
+      '</article>';
+  }
+  function renderTasks() {
+    var html = '';
+    RM.stages.forEach(function (s) {
+      var left = s.tasks.filter(function (t) { return !isDone(t); });  // сделанные — в архиве
+      if (!left.length) return;
+      html += '<section class="stage"><div class="stage-head"><div class="row"><span class="lbl">Этап ' + esc(s.key) + '</span><h2>' + esc(s.name) + '</h2></div>' +
+        (s.gets ? '<span class="muted">Вы получите: ' + esc(s.gets) + '</span>' : '') + '</div>' +
+        left.map(taskCard).join('') + '</section>';
+    });
+    $('panel').innerHTML = html || empty('Задач в работе нет', 'Сделанные — во вкладке «Архив». Новые задачи появятся после одобрения плана.');
+  }
+
+  function fmtDay(iso) {
+    var d = iso ? new Date(iso) : null;
+    return d && !isNaN(d) ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+  }
+  function renderIdeas() {
+    var draft = state.drafts['idea:new'] || '';
+    var off = !canSave() || state.busy;
+    var html = '<article class="card"><div class="card-head"><h2>Что добавить или доработать</h2></div>' +
+      '<div class="field"><label class="lbl" for="idea-new">Новая доработка</label>' +
+      '<textarea id="idea-new" data-draft="idea:new" rows="3" placeholder="Например: в «➕ Смена» выбирать дату кнопками">' + esc(draft) + '</textarea></div>' +
+      '<div class="actions"><button class="btn primary" data-act="idea-add" data-needs-idea="idea:new"' + (off || !draft.trim() ? ' disabled' : '') + '>Добавить</button>' +
+      (!canSave() ? '<span class="hint">Сохранение недоступно — напишите в чате</span>' : '') + '</div>' +
+      '<p class="hint">Пишите сюда всё на потом. Скажите в чате «бери доработки» — Claude превратит их в вопросы, план и задачи.</p></article>';
+    var list = ideaList(ideaOpen);
+    if (!list.length) {
+      html += empty('Пока пусто', 'Напишите первую доработку выше.');
+    } else {
+      html += '<ul class="idea-list">' + list.map(function (i) {
+        var chip = i.status === 'taken' ? '<span class="pill st-progress">В работе</span>' : '<span class="pill">Новая</span>';
+        if (state.editIdea === i.id) {
+          var key = 'idea:' + i.id, val = key in state.drafts ? state.drafts[key] : (i.text || '');
+          return '<li class="idea"><textarea id="idea-' + esc(i.id) + '" data-draft="' + esc(key) + '" rows="3">' + esc(val) + '</textarea>' +
+            '<div class="actions"><button class="btn primary" data-act="idea-save" data-id="' + esc(i.id) + '" data-needs-idea="' + esc(key) + '"' + (off || !val.trim() ? ' disabled' : '') + '>Сохранить</button>' +
+            '<button class="btn" data-act="idea-cancel">Отмена</button></div></li>';
+        }
+        var sure = state.confirmDel === i.id;
+        return '<li class="idea"><div class="idea-text">' + esc(i.text) + '</div>' +
+          (i.note ? '<div class="hint">' + esc(i.note) + '</div>' : '') +
+          '<div class="idea-meta">' + chip + '<span class="meta">' + esc(fmtDay(i.at)) + '</span>' +
+          '<span class="grow"></span>' +
+          '<button class="btn ghost" data-act="idea-edit" data-id="' + esc(i.id) + '"' + (off ? ' disabled' : '') + '>Изменить</button>' +
+          '<button class="btn ghost' + (sure ? ' danger' : '') + '" data-act="idea-del" data-id="' + esc(i.id) + '"' + (off ? ' disabled' : '') + '>' +
+          (sure ? 'Точно удалить?' : 'Удалить') + '</button></div></li>';
+      }).join('') + '</ul>';
+    }
+    $('panel').innerHTML = html;
+  }
+
+  function renderArchive() {
+    var html = '', any = false;
+    function section(title, rows) {
+      if (!rows.length) return;
+      any = true;
+      html += '<section class="arch"><h2>' + esc(title) + ' <span class="count">' + rows.length + '</span></h2><ul class="done-list">' + rows.join('') + '</ul></section>';
+    }
+    section('Доработки', ideaList(function (i) { return !ideaOpen(i); }).map(function (i) {
+      return '<li><span class="t"><span class="pill st-done">Сделано</span><span class="meta">' + esc(fmtDay(i.at)) + '</span></span>' +
+        '<span class="idea-text">' + esc(i.text) + '</span>' + (i.note ? '<span class="a">' + esc(i.note) + '</span>' : '') + '</li>';
+    }));
+    section('Вопросы', RM.decisions.filter(function (d) { return !!answerOf(d); }).map(function (d) {
+      return '<li><span class="t"><span class="id">' + esc(d.id) + '</span><b>' + esc(d.title) + '</b></span><span class="a">' + esc(answerOf(d).text) + '</span></li>';
+    }));
+    section('Дизайн', RM.designs.filter(function (d) { return !!answerOf(d); }).map(function (d) {
+      var a = answerOf(d), o = d.options.filter(function (x) { return x.key === a.key; })[0];
+      return '<li><span class="t"><span class="id">' + esc(d.id) + '</span><b>' + esc(d.title) + '</b></span><span class="a">' + esc(a.text) + '</span>' +
+        (o && MOCKS[o.ref] ? '<details><summary>Показать выбранный вариант</summary><div class="mock" data-mock="' + esc(o.ref) + '"></div></details>' : '') + '</li>';
+    }));
+    section('Планы', planItems().filter(isApproved).map(function (p) {
+      return '<li><span class="t"><span class="id">' + esc(p.id) + '</span><b>' + esc(p.title) + '</b><span class="chip">' + esc(p.version) + '</span></span>' +
+        '<span class="a">' + esc(verdictOf(p).text) + '</span>' +
+        (p.md ? '<details><summary>Показать план</summary><div class="doc">' + mdToHtml(p.md) + '</div></details>' : '') + '</li>';
+    }));
+    section('Макеты', mockItems().filter(isApproved).map(function (m) {
+      return '<li><span class="t"><span class="id">' + esc(m.id) + '</span><b>' + esc(m.title) + '</b><span class="chip">' + esc(m.version) + '</span></span>' +
+        '<span class="a">' + esc(verdictOf(m).text) + '</span>' +
+        (MOCKS[m.ref] ? '<details><summary>Показать макет</summary><div class="mock" data-mock="' + esc(m.ref) + '"></div></details>' : mockLink(m.ref)) + '</li>';
+    }));
+    RM.stages.forEach(function (s) {
+      section('Задачи · этап ' + s.key + ' · ' + s.name, s.tasks.filter(isDone).map(function (t) {
+        return '<li><span class="t"><span class="id">' + esc(t.id) + '</span><b>' + esc(t.title) + '</b><span class="pill st-done">Готово</span></span>' +
+          (t.f['Готово, когда'] ? '<span class="a">' + inline(t.f['Готово, когда']) + '</span>' : '') + '</li>';
+      }));
+    });
+    $('panel').innerHTML = any ? html : empty('Архив пуст', 'Сюда попадут отвеченные вопросы, одобренные планы и макеты, сделанные задачи.');
+  }
+
+  function render() {
+    state.renderPending = false;
+    if (!RAW.roadmap) {
+      $('top').innerHTML = '<div class="top-row"><div><span class="lbl">Роадмап</span><h1>Это шаблон без данных</h1></div></div>';
+      $('tabs').innerHTML = ''; $('dbline').hidden = true; $('foot').textContent = '';
+      $('panel').innerHTML = empty('Здесь только код страницы', 'Заполненный роадмап — файл roadmap.html рядом или ссылка на артефакт. Собрать заново: python -I docs/roadmap/build_roadmap.py');
+      return;
+    }
+    renderTop(); renderTabs(); renderDbLine();
+    if (state.tab === 'questions') renderQuestions();
+    else if (state.tab === 'plans') renderApprovals('plans', planItems(), 'Планов на одобрение нет', 'Новый план появится здесь.');
+    else if (state.tab === 'design') renderDesign();
+    else if (state.tab === 'mockups') renderApprovals('mockups', mockItems(), 'Макетов на одобрение нет', 'Одобренные — во вкладке «Архив». Новый макет появится здесь.');
+    else if (state.tab === 'archive') renderArchive();
+    else if (state.tab === 'ideas') renderIdeas();
+    else renderTasks();
+    mountMocks();
+    $('foot').textContent = 'Страница собрана ' + (RAW.built || '—') + ' из roadmap.md';
+  }
+
+  /* ================= макеты внутри страницы ================= */
+  // Макет — самодостаточный HTML. Показываем его в теневом DOM, чтобы его стили не смешивались со страницей.
+  function scopeCss(css) {
+    return css
+      .replace(/:root:not\(\[data-theme="light"\]\)/g, ':host(:not([data-theme="light"]))')
+      .replace(/:root\[data-theme="dark"\]/g, ':host([data-theme="dark"])')
+      .replace(/:root/g, ':host')
+      .replace(/(^|[\s,}])body(?=\s*[{,])/g, '$1.mk-body');
+  }
+  function syncTheme(host) {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) host.setAttribute('data-theme', t); else host.removeAttribute('data-theme');
+  }
+  function mountMocks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mock]'), function (host) {
+      if (host.shadowRoot || !host.attachShadow) return;
+      var tpl = document.createElement('template');
+      tpl.innerHTML = MOCKS[host.getAttribute('data-mock')] || '';
+      var c = tpl.content;
+      Array.prototype.forEach.call(c.querySelectorAll('script,iframe,frame,object,embed,link,meta,title,base,form'), function (n) { n.remove(); });
+      Array.prototype.forEach.call(c.querySelectorAll('*'), function (el) {
+        Array.prototype.slice.call(el.attributes).forEach(function (a) {
+          if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
+        });
+      });
+      Array.prototype.forEach.call(c.querySelectorAll('style'), function (s) { s.textContent = scopeCss(s.textContent); });
+      var body = document.createElement('div');
+      body.className = 'mk-body';
+      body.appendChild(c);
+      var fit = document.createElement('style');
+      fit.textContent = '.mk-body{padding:16px!important;min-height:0}.mk-body header .eyebrow,.mk-body header h1{display:none}';
+      syncTheme(host);
+      var root = host.attachShadow({ mode: 'open' });
+      root.appendChild(fit);
+      root.appendChild(body);
+    });
+  }
+  try {
+    new MutationObserver(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mock]'), syncTheme);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  } catch (e) {}
+  function scheduleRender() {
+    var a = document.activeElement;
+    if (a && a.tagName === 'TEXTAREA' && $('panel').contains(a)) { state.renderPending = true; return; }
+    render();
+  }
+  document.addEventListener('focusout', function () { if (state.renderPending) setTimeout(function () { if (state.renderPending) scheduleRender(); }, 0); });
+
+  var toastTimer;
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  /* ================= запись ответов ================= */
+  function write(path, body, okMsg) {
+    if (!canSave()) { toast('Сохранение недоступно — ответьте в чате'); return Promise.resolve(false); }
+    state.busy = true; render();
+    return state.db.doc(path).set(body).then(function () { toast(okMsg); return true; }, function (e) {
+      var code = e && e.code;
+      toast(code === 'invalid_argument' ? 'Не сохранилось: у этого аккаунта нет прав на запись' :
+        code === 'quota_exceeded' ? 'Не сохранилось: база ответов переполнена' : 'Не сохранилось, попробуйте ещё раз');
+      return false;
+    }).then(function (ok) { state.busy = false; render(); return ok; });
+  }
+  function now() { return new Date().toISOString(); }
+  function removeDoc(path, okMsg) {
+    if (!canSave()) { toast('Удаление недоступно — напишите в чате'); return Promise.resolve(false); }
+    state.busy = true; render();
+    return state.db.doc(path).delete().then(function () { toast(okMsg); return true; },
+      function () { toast('Не удалилось, попробуйте ещё раз'); return false; })
+      .then(function (ok) { state.busy = false; render(); return ok; });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-tab],[data-act],[data-opt]');
+    if (!el) return;
+    if (el.dataset.tab) {
+      state.tab = el.dataset.tab;
+      try { localStorage.setItem('rm-tab', state.tab); } catch (e) {}
+      render(); return;
+    }
+    if (el.dataset.opt && !ev.target.closest('input,label')) {
+      state.picks[el.dataset.opt] = el.dataset.key; render(); return;
+    }
+    var act = el.dataset.act;
+    if (act !== 'idea-del') state.confirmDel = null;
+    if (act === 'idea-add') {
+      var txt = (state.drafts['idea:new'] || '').trim();
+      if (!txt) return;
+      var nid = 'i' + Date.now().toString(36);
+      write('ideas/' + nid, { text: txt, at: now(), status: 'new', note: '' }, 'Доработка записана')
+        .then(function (ok) { if (ok) { delete state.drafts['idea:new']; render(); } });
+      return;
+    }
+    if (act === 'idea-edit') { state.editIdea = el.dataset.id; delete state.drafts['idea:' + el.dataset.id]; render(); return; }
+    if (act === 'idea-cancel') { if (state.editIdea) delete state.drafts['idea:' + state.editIdea]; state.editIdea = null; render(); return; }
+    if (act === 'idea-save') {
+      var eid = el.dataset.id, cur = state.ideas[eid] || {}, nt = (state.drafts['idea:' + eid] || '').trim();
+      if (!nt) return;
+      write('ideas/' + eid, Object.assign({}, cur, { text: nt, editedAt: now() }), 'Сохранено')
+        .then(function (ok) { if (ok) { delete state.drafts['idea:' + eid]; state.editIdea = null; render(); } });
+      return;
+    }
+    if (act === 'idea-del') {
+      var did = el.dataset.id;
+      if (state.confirmDel !== did) { state.confirmDel = did; render(); return; }  // второй клик — удалить
+      state.confirmDel = null;
+      removeDoc('ideas/' + did, 'Доработка удалена');
+      return;
+    }
+    if (act === 'prev') { state.qIdx--; render(); }
+    else if (act === 'next') { state.qIdx++; render(); }
+    else if (act === 'answer') {
+      var id = el.dataset.id, prev = answerOf(decisionById(id) || { options: [] });
+      var pick = state.picks[id] || (prev ? prev.key : ''), text = (state.drafts['q:' + id] || '').trim();
+      if (!pick && !text) return;
+      var body = pick ? { option: pick, custom: '', comment: text, at: now() } : { option: 'свой', custom: text, comment: '', at: now() };
+      write('choices/' + id, body, (decisionById(id) || {}).design ? 'Вариант выбран' : 'Ответ сохранён').then(function (ok) {
+        if (!ok) return;
+        delete state.drafts['q:' + id]; delete state.picks[id];
+        render();  // отвеченный уходит в архив, на его месте — следующий открытый
+      });
+    } else if (act === 'approve') {
+      var kind = el.dataset.kind, aid = el.dataset.id, key = (kind === 'plan' ? 'p:' : 'm:') + aid;
+      var item = (kind === 'plan' ? planItems() : mockItems()).filter(function (x) { return x.id === aid; })[0];
+      var comment = (state.drafts[key] || '').trim();
+      if (el.dataset.verdict === 'changes' && !comment) { toast('Напишите в комментарии, что поменять'); var ta = $('c-' + aid); if (ta) ta.focus(); return; }
+      write('approvals/' + aid, { verdict: el.dataset.verdict, variant: '', comment: comment, version: item ? item.version : '', at: now() },
+        el.dataset.verdict === 'ok' ? (kind === 'plan' ? 'План одобрен' : 'Дизайн одобрен') : 'Правки отправлены')
+        .then(function (ok) { if (ok) { delete state.drafts[key]; render(); } });
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    var el = ev.target;
+    if (el.dataset && el.dataset.q) { state.picks[el.dataset.q] = el.value; render(); }
+    else if (el.dataset && el.dataset.todo) {
+      write('todos/' + el.dataset.todo, { done: el.checked, at: now() }, el.checked ? 'Отмечено как сделанное' : 'Отметка снята');
+    }
+  });
+  document.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (!el.dataset || !el.dataset.draft) return;
+    state.drafts[el.dataset.draft] = el.value;
+    var ib = document.querySelector('[data-needs-idea="' + el.dataset.draft + '"]');
+    if (ib) { ib.disabled = !el.value.trim() || !canSave() || state.busy; return; }
+    var btn = document.querySelector('[data-needs="' + el.dataset.draft + '"]');
+    if (btn) {
+      var qid = el.dataset.draft.slice(2);
+      var prevA = answerOf(decisionById(qid) || { options: [] });
+      btn.disabled = (!state.picks[qid] && !(prevA && prevA.key) && !el.value.trim()) || !canSave() || state.busy;
+    }
+  });
+
+  /* ================= база ответов ================= */
+  function subscribe(col, target) {
+    state.db.collection(col).onSnapshot(function (snap) {
+      var m = {};
+      snap.docs.forEach(function (d) { if (d.exists) m[d.id] = d.data(); });
+      state[target] = m;
+      if (!snap.metadata.fromCache) {
+        state.live[col] = true;
+        if (state.live.choices && state.live.approvals && state.live.todos && state.dbStatus !== 'error') state.dbStatus = 'live';
+      }
+      scheduleRender();
+    }, function () { state.dbStatus = 'error'; scheduleRender(); });
+  }
+  render();
+  (function connect() {
+    var c = window.claude;
+    if (!c || typeof c.use !== 'function') { state.dbStatus = 'off'; render(); return; }
+    var timer = setTimeout(function () { if (state.dbStatus === 'connecting') { state.dbStatus = 'slow'; scheduleRender(); } }, 10000);
+    Promise.resolve(c.use('db')).then(function (db) {
+      if (!db) { clearTimeout(timer); state.dbStatus = 'off'; render(); return; }
+      state.db = db;
+      if (state.dbStatus === 'connecting') state.dbStatus = 'connecting';
+      subscribe('choices', 'choices');
+      subscribe('approvals', 'approvals');
+      subscribe('todos', 'todos');
+      subscribe('ideas', 'ideas');
+      render();
+    }, function () { clearTimeout(timer); state.dbStatus = 'off'; render(); });
+  })();
+})();
+</script>

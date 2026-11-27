@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Загрузка истории</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 56px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Пятница, 27 ноября</div>
+      <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 24px; font-weight: 700">Добрый день</h1>
+    </div>
+
+    <section aria-live="polite" style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Загружаем историю из Monobank</h2>
+        <span style="font-size: 14px; font-weight: 600; color: #5847E0">4 из 6</span>
+      </div>
+      <div style="height: 8px; border-radius: 4px; background: #EDEEF4"><div style="width: 66%; height: 8px; border-radius: 4px; background: #5847E0"></div></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 14px">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 8px; color: {{m.color}}">
+            <span style="width: 18px; text-align: center; font-weight: 700">{{m.mark}}</span>{{m.name}}
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #5F6378; line-height: 1.45">Осталось около 2 минут. Monobank отдаёт по одному месяцу в минуту. Приложением уже можно пользоваться.</p>
+    </section>
+
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px" aria-hidden="true">
+      <div style="width: 110px; height: 12px; border-radius: 6px; background: #EDEEF4"></div>
+      <div style="width: 190px; height: 30px; border-radius: 8px; background: #EDEEF4"></div>
+      <div style="height: 90px; border-radius: 12px; background: #F3F4F9"></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px" aria-hidden="true">
+      <div style="height: 76px; border-radius: 18px; background: #FFFFFF"></div>
+      <div style="height: 76px; border-radius: 18px; background: #FFFFFF"></div>
+      <div style="height: 76px; border-radius: 18px; background: #FFFFFF"></div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px" aria-hidden="true">
+      <div style="display: flex; gap: 12px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 12px; background: #EDEEF4"></div><div style="flex-grow: 1; height: 12px; border-radius: 6px; background: #EDEEF4"></div></div>
+      <div style="display: flex; gap: 12px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 12px; background: #EDEEF4"></div><div style="flex-grow: 1; height: 12px; border-radius: 6px; background: #EDEEF4"></div></div>
+    </div>
+  </div>
+
+  <nav aria-label="Разделы" style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #FFFFFF; border-top: 1px solid #E6E7F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; box-sizing: border-box">
+    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5847E0; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"></rect></svg>Главная</a>
+    <a href="Accounts.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M16 14.5h2"></path></svg>Счета</a>
+    <a href="AddExpense.dc.html" aria-label="Добавить трату" style="display: flex; justify-content: center; text-decoration: none">
+      <span style="width: 52px; height: 52px; margin-top: -4px; border-radius: 26px; background: #5847E0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </span></a>
+    <a href="Analytics.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"></path></svg>Аналитика</a>
+    <a href="Goals.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.8" fill="currentColor"></circle></svg>Цели</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = { mark: '✓', color: '#0F7B55' };
+    const months = [
+      { name: 'Ноябрь', ...done }, { name: 'Август', ...done },
+      { name: 'Октябрь', ...done }, { name: 'Июль', mark: '…', color: '#5847E0' },
+      { name: 'Сентябрь', ...done }, { name: 'Июнь', mark: '·', color: '#5F6378' },
+    ];
+    return { months };
+  }
+}
+</script>
+</body>
+</html>
