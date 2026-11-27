@@ -110,6 +110,8 @@ body.no-tabs #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 .op-meta { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .op-sum { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .op-sum.is-income { color: var(--green); }
+.op.is-transfer .op-name, .op.is-transfer .op-sum { color: var(--muted); }
+.ops-toggle { width: 100%; margin-top: 4px; font-size: 14px; }
 
 /* Нижние вкладки: 4 раздела и «+» по центру */
 #tabs {

@@ -122,6 +122,10 @@ export class Db {
     });
   }
 
+  allOperations(): Promise<Operation[]> {
+    return this.run(['operations'], 'readonly', async (tx) => (await done(tx.objectStore('operations').getAll())) as Operation[]);
+  }
+
   /** Все операции одного магазина — чтобы применить правило «всегда в эту категорию». */
   operationsOfMerchant(merchantKey: string): Promise<Operation[]> {
     return this.run(['operations'], 'readonly', async (tx) =>

@@ -7,6 +7,8 @@ import { MonoError } from '../mono/client';
 import { META_LAST_SYNC, MONTH, syncRecent, type SyncProgress } from '../mono/sync';
 import { META_MODE, META_TOKEN } from './onboarding';
 import { esc, greeting, longDate, money, updatedAt, when } from '../ui/format';
+import { category } from '../data/categories';
+import { recategorizeAll } from '../data/categorize';
 
 interface Options {
   db: Db;
@@ -20,6 +22,8 @@ interface Options {
 let running: Promise<void> | null = null;
 let progress: SyncProgress | null = null;
 let lastError: string | null = null;
+let showTransfers = false;
+let recategorized = false;
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((f) => f());
 
@@ -45,6 +49,11 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
   const { db, now = () => Math.floor(Date.now() / 1000), isOnline = () => navigator.onLine } = opts;
 
   const render = async () => {
+    if (!recategorized) {
+      // Один раз за запуск: категории для операций, загруженных до появления категорий, и после смены банок
+      recategorized = true;
+      await recategorizeAll(db);
+    }
     const t = now();
     const [mode, lastSync, accounts, ops] = await Promise.all([
       db.getMeta<string>(META_MODE),
@@ -54,7 +63,6 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
     ]);
     if (!active) return; // экран уже сменили
     const mono = mode === 'mono';
-    const names = new Map(accounts.map((a: Account) => [a.id, a.name]));
     const status = progress
       ? progressText(progress)
       : lastSync
@@ -63,13 +71,23 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
           ? 'Ещё не обновляли — нажмите кнопку справа'
           : '';
 
+    // Переводы в банки и округления — накопления: в списке скрыты (решение D-02)
+    const isTransfer = (o: Operation) => category(o.categoryId).kind === 'savings';
+    const hidden = ops.filter(isTransfer).length;
+    const visible = showTransfers ? ops : ops.filter((o) => !isTransfer(o));
+
     const row = (o: Operation) => {
-      const income = o.amount > 0;
+      const c = category(o.categoryId);
+      const income = c.kind === 'income';
+      const transfer = c.kind === 'savings';
       const letter = (o.description.trim()[0] ?? '•').toUpperCase();
-      return `<li class="op">
-        <span class="op-ava${income ? ' is-income' : ''}" aria-hidden="true">${esc(letter)}</span>
-        <span class="op-main"><span class="op-name">${esc(o.description)}</span><span class="op-meta">${esc(when(o.time, t))} · ${esc(names.get(o.accountId) ?? '')}</span></span>
-        <span class="op-sum${income ? ' is-income' : ''}">${esc((income ? '+' : '') + money(o.amount))}</span>
+      const acc = accounts.find((a) => a.id === o.accountId);
+      const meta = [c.name, when(o.time, t), acc?.kind === 'manual' ? acc.name : ''].filter(Boolean).join(' · ');
+      const sum = transfer ? money(Math.abs(o.amount)) : (o.amount > 0 ? '+' : '') + money(o.amount);
+      return `<li class="op${transfer ? ' is-transfer' : ''}">
+        <span class="op-ava" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(letter)}</span>
+        <span class="op-main"><span class="op-name">${esc(o.description)}</span><span class="op-meta">${esc(meta)}</span></span>
+        <span class="op-sum${income ? ' is-income' : ''}">${esc(sum)}</span>
       </li>`;
     };
 
@@ -93,14 +111,25 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
       <section class="card">
         <h2 class="card-title">Операции за месяц</h2>
         ${
-          ops.length
-            ? `<ul class="ops">${ops.map(row).join('')}</ul>`
+          visible.length
+            ? `<ul class="ops">${visible.map(row).join('')}</ul>`
             : `<p class="empty">${mono ? 'Операций пока нет. Нажмите «Обновить» вверху справа.' : 'Операций пока нет. Добавьте трату кнопкой «+».'}</p>`
+        }
+        ${
+          hidden
+            ? `<button class="btn-link ops-toggle" id="home-transfers" type="button" aria-expanded="${showTransfers}">${
+                showTransfers ? 'Скрыть переводы в банки' : `Показать переводы в банки (${hidden})`
+              }</button>`
+            : ''
         }
       </section>`;
 
     root.querySelector('#home-refresh')?.addEventListener('click', start);
     root.querySelector('#home-retry')?.addEventListener('click', start);
+    root.querySelector('#home-transfers')?.addEventListener('click', () => {
+      showTransfers = !showTransfers;
+      void render();
+    });
   };
 
   const start = async () => {

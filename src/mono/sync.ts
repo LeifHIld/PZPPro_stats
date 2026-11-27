@@ -7,6 +7,7 @@
 import type { Db } from '../data/db';
 import type { Account, Operation } from '../data/types';
 import { accountsFromClientInfo, fetchClientInfo, monoGet, MonoError } from './client';
+import { makeCategorizer } from '../data/categorize';
 
 export const DAY = 86400;
 export const MONTH = 31 * DAY;
@@ -122,7 +123,8 @@ export async function syncRecent({
     queue.push({ acc, from });
   }
 
-  // 3. Выписка, по одной карте в минуту
+  // 3. Выписка, по одной карте в минуту; категории — сразу (банки уже известны из шага 1)
+  const guess = await makeCategorizer(db);
   let added = 0;
   let updated = 0;
   let lastCall = lastStmt;
@@ -140,7 +142,12 @@ export async function syncRecent({
       const items = await monoGet<MonoStatementItem[]>(`/personal/statement/${encodeURIComponent(acc.id)}/${from}/${to}`, token.trim(), fetchFn);
       lastCall = now();
       await db.setMeta(META_CALL_STMT, lastCall);
-      const r = await db.putOperations(items.map((it) => toOperation(it, acc.id)));
+      const r = await db.putOperations(
+        items.map((it) => {
+          const op = toOperation(it, acc.id);
+          return { ...op, categoryId: guess(op) };
+        }),
+      );
       added += r.added;
       updated += r.updated;
       if (items.length < PAGE) break;
