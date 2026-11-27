@@ -3,6 +3,7 @@
 import type { Db } from '../data/db';
 import type { Account } from '../data/types';
 import { accountsFromClientInfo, fetchClientInfo, MonoError } from '../mono/client';
+import { META_CALL_INFO } from '../mono/sync';
 import { esc, money } from '../ui/format';
 
 export const META_TOKEN = 'monoToken';
@@ -101,6 +102,7 @@ export function mountOnboarding(root: HTMLElement, { db, onDone, fetchFn = fetch
     try {
       const info = await fetchClientInfo(token, fetchFn);
       const t = now();
+      await db.setMeta(META_CALL_INFO, t); // этот запрос тоже считается в лимит «раз в минуту»
       const accounts = accountsFromClientInfo(info, t);
       await db.putAccounts(accounts);
       await ensureCash(db, t);

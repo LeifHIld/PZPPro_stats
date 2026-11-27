@@ -12,6 +12,7 @@ import './styles.css';
 import { renderTabs, tabFromHash, TABS } from './ui/tabs';
 import { getDb } from './data/store';
 import { META_MODE, mountOnboarding } from './screens/onboarding';
+import { mountHome } from './screens/home';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -33,10 +34,21 @@ function show(): void {
   const id = tabFromHash(location.hash);
   sessionStorage.setItem('lastTab', id);
   const tab = TABS.find((t) => t.id === id)!;
-  screen.innerHTML = `<h1 class="screen-title">${tab.label}</h1><p class="screen-note">${NOTES[id]}</p>`;
+  unmount?.();
+  unmount = null;
+  if (id === 'home') {
+    screen.innerHTML = '';
+    getDb().then((db) => {
+      if (tabFromHash(location.hash) === 'home') unmount = mountHome(screen, { db });
+    });
+  } else {
+    screen.innerHTML = `<h1 class="screen-title">${tab.label}</h1><p class="screen-note">${NOTES[id]}</p>`;
+  }
   tabs.innerHTML = renderTabs(id);
   document.title = `${tab.label} · Stats`;
 }
+
+let unmount: (() => void) | null = null;
 
 async function start(): Promise<void> {
   window.addEventListener('hashchange', show);
