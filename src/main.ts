@@ -10,6 +10,10 @@ import '@fontsource/manrope/latin-700.css';
 import '@fontsource/manrope/latin-800.css';
 import './styles.css';
 import { renderTabs, tabFromHash, TABS } from './ui/tabs';
+import { getDb } from './data/store';
+
+// Открываем хранилище сразу при запуске
+getDb().catch((e) => console.error('Хранилище не открылось', e));
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
