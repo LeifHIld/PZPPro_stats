@@ -13,6 +13,7 @@ import { renderTabs, tabFromHash, TABS } from './ui/tabs';
 import { getDb } from './data/store';
 import { META_MODE, mountOnboarding } from './screens/onboarding';
 import { mountHome, startHistory } from './screens/home';
+import { setupAutoUpdate } from './ui/update';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -80,6 +81,5 @@ async function start(): Promise<void> {
 void start();
 
 // Работа без сети — только в собранной версии (в разработке кэш мешал бы правкам)
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+// и самообновление при возвращении в приложение (R-21)
+if (import.meta.env.PROD) setupAutoUpdate();
