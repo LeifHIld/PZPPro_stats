@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Категории и правила</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 40px; display: flex; flex-direction: column; gap: 12px">
+    <a href="Settings.dc.html" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5847E0; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Настройки</a>
+    <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800">Категории</h1>
+
+    <h2 style="margin: 6px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Правила «всегда»</h2>
+    <section style="background: #FFFFFF; border-radius: 22px; padding: 4px 16px">
+      <sc-for list="{{rules}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: {{r.sep}}">
+          <span style="flex-grow: 1; min-width: 0; font-size: 15px"><b style="font-weight: 600">{{r.shop}}</b> <span style="color: #5F6378">→</span> {{r.cat}}</span>
+          <button aria-label="{{r.label}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #5F6378; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+      </sc-for>
+    </section>
+    <p style="margin: 0 4px; font-size: 12px; color: #5F6378; line-height: 1.45">Правило появляется, когда меняете категорию операции с галочкой «всегда». Убрали правило — новые покупки снова угадываются по типу магазина.</p>
+
+    <h2 style="margin: 10px 4px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Все категории · ноябрь</h2>
+    <section style="background: #FFFFFF; border-radius: 22px; padding: 4px 16px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: {{c.sep}}">
+          <span style="width: 28px; height: 28px; border-radius: 9px; background: {{c.tint}}; color: {{c.color}}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0">{{c.letter}}</span>
+          <span style="flex-grow: 1; font-size: 15px">{{c.name}}</span>
+          <span style="font-size: 13px; color: #5F6378">{{c.count}}</span>
+        </div>
+      </sc-for>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rules = [
+      { shop: 'Сільпо', cat: 'Дом' },
+      { shop: 'Rozetka', cat: 'Одежда' },
+      { shop: 'Перевод Ивану', cat: 'Накопления' },
+    ].map((r, i, a) => ({ ...r, label: 'Убрать правило ' + r.shop, sep: i === a.length - 1 ? '0' : '1px solid #EDEEF4' }));
+    const raw = [
+      ['П', 'Продукты', '#5847E0', '#ECEAFD', 41], ['К', 'Кафе', '#B02E6E', '#FBE8F1', 18], ['Т', 'Транспорт', '#0A7280', '#E2F4F6', 26],
+      ['Д', 'Дом', '#A85308', '#FCEFE2', 7], ['О', 'Одежда', '#3B6FD4', '#E6EEFB', 3], ['З', 'Здоровье', '#0F7B55', '#E3F4EC', 2],
+      ['Р', 'Развлечения', '#8E3BB8', '#F3E8FA', 4], ['С', 'Связь и подписки', '#3F5B8C', '#E8EDF6', 5], ['П', 'Переводы', '#5F6378', '#EEEFF4', 6],
+      ['Н', 'Снятие наличных', '#5F6378', '#EEEFF4', 1], ['Д', 'Другое', '#5F6378', '#EEEFF4', 9], ['Н', 'Накопления', '#0F7B55', '#E3F4EC', 12], ['Д', 'Доходы', '#0F7B55', '#E3F4EC', 3],
+    ];
+    const cats = raw.map(([letter, name, color, tint, n], i) => ({ letter, name, color, tint, count: n + ' операц' + (n % 10 === 1 && n % 100 !== 11 ? 'ия' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'ии' : 'ий'), sep: i === raw.length - 1 ? '0' : '1px solid #EDEEF4' }));
+    return { rules, cats };
+  }
+}
+</script>
+</body>
+</html>

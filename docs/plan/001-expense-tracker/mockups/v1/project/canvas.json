@@ -1,32 +1,42 @@
 {
   "v": 3,
-  "createdOnFiles": {"v": 1, "at": "2026-11-27T15:00:00Z"},
-  "title": "Трекер трат — макеты v1",
-  "launch": {"view": "canvas"},
-  "pages": [],
+  "attachments": {},
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 1200, "title": "Главная"},
-    "Accounts.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Счета"},
-    "Analytics.dc.html": {"x": 940, "y": 0, "w": 390, "h": 1150, "title": "Аналитика"},
-    "Goals.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Цели"},
-    "Settings.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Настройки"},
-    "AddExpense.dc.html": {"x": 0, "y": 1600, "w": 390, "h": 844, "title": "Добавить трату"},
-    "Operation.dc.html": {"x": 470, "y": 1600, "w": 390, "h": 844, "title": "Операция: смена категории"},
-    "Onboarding.dc.html": {"x": 940, "y": 1600, "w": 390, "h": 844, "title": "Пусто: первый запуск"},
-    "Loading.dc.html": {"x": 1410, "y": 1600, "w": 390, "h": 844, "title": "Загрузка истории"},
-    "Error.dc.html": {"x": 1880, "y": 1600, "w": 390, "h": 844, "title": "Ошибка Monobank"},
-    "HomeDark.dc.html": {"x": 0, "y": 2900, "w": 390, "h": 1200, "title": "Главная — тёмная тема"},
-    "Names.dc.html": {"x": 470, "y": 2900, "w": 880, "h": 844, "title": "Название и иконка — 3 варианта"}
+    "Accounts.dc.html": { "h": 844, "title": "Счета", "w": 390, "x": 470, "y": 0, "page": "m001" },
+    "AddExpense.dc.html": { "h": 844, "title": "Добавить трату", "w": 390, "x": 0, "y": 1600, "page": "m001" },
+    "Analytics.dc.html": { "h": 1150, "title": "Аналитика", "w": 390, "x": 940, "y": 0, "page": "m001" },
+    "Error.dc.html": { "h": 844, "title": "Ошибка Monobank", "w": 390, "x": 1880, "y": 1600, "page": "m001" },
+    "Goals.dc.html": { "h": 844, "title": "Цели", "w": 390, "x": 1410, "y": 0, "page": "m001" },
+    "HomeDark.dc.html": { "h": 1200, "title": "Главная — тёмная тема", "w": 390, "x": 0, "y": 2900, "page": "m001" },
+    "Loading.dc.html": { "h": 844, "title": "Загрузка истории", "w": 390, "x": 1410, "y": 1600, "page": "m001" },
+    "Main.dc.html": { "h": 1200, "title": "Главная", "w": 390, "x": 0, "y": 0, "page": "m001" },
+    "Names.dc.html": { "h": 844, "title": "Название и иконка — 3 варианта", "w": 880, "x": 470, "y": 2900, "page": "m001" },
+    "Onboarding.dc.html": { "h": 844, "title": "Пусто: первый запуск", "w": 390, "x": 940, "y": 1600, "page": "m001" },
+    "Operation.dc.html": { "h": 844, "title": "Операция: смена категории", "w": 390, "x": 470, "y": 1600, "page": "m001" },
+    "Settings.dc.html": { "h": 844, "title": "Настройки", "w": 390, "x": 1880, "y": 0, "page": "m001" },
+    "Operations.dc.html": { "h": 1150, "title": "M-002 · Все операции", "w": 390, "x": 0, "y": 0, "page": "m002" },
+    "OperationsEmpty.dc.html": { "h": 844, "title": "M-002 · Поиск: ничего не нашли", "w": 390, "x": 470, "y": 0, "page": "m002" },
+    "Budget.dc.html": { "h": 1150, "title": "M-002 · Бюджет (правка лимита)", "w": 390, "x": 940, "y": 0, "page": "m002" },
+    "Categories.dc.html": { "h": 1000, "title": "M-002 · Категории и правила", "w": 390, "x": 1410, "y": 0, "page": "m002" }
+  },
+  "createdOnFiles": { "at": "2026-11-27T15:00:00Z", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas" },
+  "notes": {
+    "t1": { "kind": "title1", "maxW": 2270, "text": "Экраны (вкладки внизу)", "w": 240, "x": 0, "y": -300, "page": "m001" },
+    "t2": { "kind": "title1", "maxW": 2270, "text": "Действия и состояния", "w": 240, "x": 0, "y": 1300, "page": "m001" },
+    "t3": { "kind": "title1", "maxW": 1350, "text": "Тёмная тема и название", "w": 240, "x": 0, "y": 2600, "page": "m001" },
+    "t4": { "kind": "title1", "maxW": 1800, "text": "M-002 · Все операции, бюджет, категории", "x": 0, "y": -300, "page": "m002" }
   },
   "order": [
     "Main.dc.html", "Accounts.dc.html", "Analytics.dc.html", "Goals.dc.html", "Settings.dc.html",
     "AddExpense.dc.html", "Operation.dc.html", "Onboarding.dc.html", "Loading.dc.html", "Error.dc.html",
-    "HomeDark.dc.html", "Names.dc.html"
+    "HomeDark.dc.html", "Names.dc.html",
+    "Operations.dc.html", "OperationsEmpty.dc.html", "Budget.dc.html", "Categories.dc.html"
   ],
-  "notes": {
-    "t1": {"x": 0, "y": -300, "text": "Экраны (вкладки внизу)", "kind": "title1", "maxW": 2270},
-    "t2": {"x": 0, "y": 1300, "text": "Действия и состояния", "kind": "title1", "maxW": 2270},
-    "t3": {"x": 0, "y": 2600, "text": "Тёмная тема и название", "kind": "title1", "maxW": 1350}
-  },
-  "designSystems": []
+  "pages": [
+    { "id": "m001", "name": "M-001 · одобрено" },
+    { "id": "m002", "name": "M-002 · на одобрение" }
+  ],
+  "title": "Трекер трат — макеты v1"
 }
