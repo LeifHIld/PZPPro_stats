@@ -16,6 +16,7 @@ import { mountHome, startHistory } from './screens/home';
 import { setupAutoUpdate } from './ui/update';
 import { mountAddSheet } from './screens/add';
 import { mountAccounts } from './screens/accounts';
+import { mountGoals } from './screens/goals';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -71,6 +72,8 @@ function renderTab(id: ReturnType<typeof tabFromHash>): void {
     mount((db) => mountHome(screen, { db }));
   } else if (id === 'accounts') {
     mount((db) => mountAccounts(screen, { db }));
+  } else if (id === 'goals') {
+    mount((db) => mountGoals(screen, { db }));
   } else {
     screen.innerHTML = `<h1 class="screen-title">${tab.label}</h1><p class="screen-note">${NOTES[id]}</p>`;
   }
