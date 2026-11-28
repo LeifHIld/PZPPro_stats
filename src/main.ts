@@ -15,6 +15,7 @@ import { META_MODE, mountOnboarding } from './screens/onboarding';
 import { mountHome, startHistory } from './screens/home';
 import { setupAutoUpdate } from './ui/update';
 import { mountAddSheet } from './screens/add';
+import { mountAccounts } from './screens/accounts';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -59,11 +60,17 @@ function renderTab(id: ReturnType<typeof tabFromHash>): void {
   const tab = TABS.find((t) => t.id === id)!;
   unmount?.();
   unmount = null;
-  if (id === 'home') {
+  const seq = ++renderSeq; // если за время открытия базы сменили вкладку — не рисуем старую
+  const mount = (fn: (db: Awaited<ReturnType<typeof getDb>>) => () => void) => {
     screen.innerHTML = '';
     getDb().then((db) => {
-      if (tabFromHash(location.hash) === 'home') unmount = mountHome(screen, { db });
+      if (seq === renderSeq) unmount = fn(db);
     });
+  };
+  if (id === 'home') {
+    mount((db) => mountHome(screen, { db }));
+  } else if (id === 'accounts') {
+    mount((db) => mountAccounts(screen, { db }));
   } else {
     screen.innerHTML = `<h1 class="screen-title">${tab.label}</h1><p class="screen-note">${NOTES[id]}</p>`;
   }
@@ -72,6 +79,7 @@ function renderTab(id: ReturnType<typeof tabFromHash>): void {
 }
 
 let unmount: (() => void) | null = null;
+let renderSeq = 0;
 
 async function start(): Promise<void> {
   window.addEventListener('hashchange', show);

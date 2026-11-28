@@ -130,6 +130,30 @@ body.no-tabs #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ops-toggle { width: 100%; margin-top: 4px; font-size: 14px; }
 
+/* Счета (R-15) */
+.acc-head { display: flex; flex-direction: column; gap: 4px; }
+.acc-total { color: var(--text); }
+.acc-muted { font-size: 12px; color: var(--muted); font-weight: 400; }
+.acc-section { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; }
+.acc-h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.acc-cards { display: flex; flex-direction: column; gap: 12px; }
+.acc-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 22px; }
+.acc-card.is-main { background: var(--text); border-color: var(--text); color: #FFFFFF; }
+.acc-card-top { display: flex; justify-content: space-between; font-size: 14px; }
+.acc-card-name { font-weight: 600; }
+.acc-card-pan { color: var(--muted); }
+.acc-card.is-main .acc-card-pan { color: #C9CBD9; }
+.acc-card-sum { font-family: var(--font-head); font-size: 28px; font-weight: 800; }
+.acc-list { margin: 0; padding: 4px 16px; list-style: none; background: var(--card); border-radius: 22px; }
+.acc-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.acc-row + .acc-row { border-top: 1px solid var(--track); }
+.acc-ico { width: 40px; height: 40px; border-radius: 12px; background: #E2F4F6; color: #0A7280; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.acc-ico.is-cash { background: #E3F4EC; color: var(--green); }
+.acc-add { width: 100%; margin-top: 14px; min-height: 52px; border-radius: 16px; border: 1.5px dashed #C9C4F5; background: transparent; color: var(--accent); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.acc-form { margin-top: 12px; background: var(--card); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.add-field-col { display: flex; flex-direction: column; gap: 6px; }
+.add-field-col input { min-height: 48px; border-radius: 12px; border: 1px solid #D5D7E2; padding: 0 12px; font-size: 16px; color: var(--text); background: var(--card); }
+
 /* Шторка «Новая операция» (R-10) */
 body.sheet-open { overflow: hidden; }
 .sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(21, 22, 43, 0.45); display: flex; align-items: flex-end; justify-content: center; }
