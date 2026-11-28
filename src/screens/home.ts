@@ -9,6 +9,7 @@ import { META_MODE, META_TOKEN } from './onboarding';
 import { esc, greeting, longDate, money, updatedAt, when } from '../ui/format';
 import { category } from '../data/categories';
 import { recategorizeAll } from '../data/categorize';
+import { mountOperationSheet } from './operation';
 import { ensureHistory, META_HISTORY_STATE, progressOf, runHistory, type HistoryProgress, type HistoryState } from '../mono/history';
 
 interface Options {
@@ -155,11 +156,11 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
       const acc = accounts.find((a) => a.id === o.accountId);
       const meta = [c.name, when(o.time, t), acc?.kind === 'manual' ? acc.name : ''].filter(Boolean).join(' · ');
       const sum = transfer ? money(Math.abs(o.amount)) : (o.amount > 0 ? '+' : '') + money(o.amount);
-      return `<li class="op${transfer ? ' is-transfer' : ''}">
+      return `<li><button type="button" class="op${transfer ? ' is-transfer' : ''}" data-op="${esc(o.id)}">
         <span class="op-ava" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(letter)}</span>
         <span class="op-main"><span class="op-name">${esc(o.description)}</span><span class="op-meta">${esc(meta)}</span></span>
         <span class="op-sum${income ? ' is-income' : ''}">${esc(sum)}</span>
-      </li>`;
+      </button></li>`;
     };
 
     root.innerHTML = `
@@ -199,6 +200,11 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
     root.querySelector('#home-refresh')?.addEventListener('click', start);
     root.querySelector('#home-retry')?.addEventListener('click', start);
     root.querySelector('#hist-retry')?.addEventListener('click', () => void startHistory(db, opts));
+    root.querySelectorAll<HTMLButtonElement>('[data-op]').forEach((b) =>
+      b.addEventListener('click', () =>
+        mountOperationSheet(document.body, { db, opId: b.dataset.op!, now, onClose: (changed) => changed && void render() }),
+      ),
+    );
     root.querySelector('#home-transfers')?.addEventListener('click', () => {
       showTransfers = !showTransfers;
       void render();

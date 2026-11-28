@@ -17,6 +17,7 @@ import { setupAutoUpdate } from './ui/update';
 import { mountAddSheet } from './screens/add';
 import { mountAccounts } from './screens/accounts';
 import { mountGoals } from './screens/goals';
+import { mountCategories } from './screens/categories';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -53,6 +54,19 @@ function show(): void {
     return;
   }
   closeSheet?.(); // ушли со шторки кнопкой «назад»
+  if (location.hash === '#/categories') {
+    // Экран «Категории» (из шторки операции, позже — из Настроек)
+    unmount?.();
+    unmount = null;
+    const seq = ++renderSeq;
+    screen.innerHTML = '';
+    getDb().then((db) => {
+      if (seq === renderSeq) unmount = mountCategories(screen, { db });
+    });
+    tabs.innerHTML = renderTabs(tabFromHash(sessionStorage.getItem('lastTab') ?? ''));
+    document.title = 'Категории · Stats';
+    return;
+  }
   renderTab(tabFromHash(location.hash));
 }
 
