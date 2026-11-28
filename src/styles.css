@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; } /* скрытое не показывать, даже если у блока свой display */
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; }
 button { font: inherit; }
@@ -128,6 +129,43 @@ body.no-tabs #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 .hist-error { color: #6B3A12; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ops-toggle { width: 100%; margin-top: 4px; font-size: 14px; }
+
+/* Шторка «Новая операция» (R-10) */
+body.sheet-open { overflow: hidden; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(21, 22, 43, 0.45); display: flex; align-items: flex-end; justify-content: center; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: calc(100dvh - env(safe-area-inset-top) - 24px); overflow-y: auto;
+  background: var(--card); border-radius: 28px 28px 0 0; padding: 10px 20px calc(env(safe-area-inset-bottom) + 20px);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.sheet-grab { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #D5D7E2; }
+.sheet-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.sheet-head .btn-link { justify-self: start; padding: 0; font-size: 16px; }
+.sheet-title { margin: 0; font-size: 17px; font-weight: 600; }
+.sheet .seg { background: var(--bg); }
+.sheet .seg button[aria-checked="true"] { background: var(--card); color: var(--text); }
+.add-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.add-amount { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.add-amount-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--font-head); font-size: 44px; font-weight: 800; }
+.add-amount-row input { width: 6.5ch; border: 0; background: transparent; font: inherit; color: var(--text); text-align: right; padding: 0; letter-spacing: -0.02em; }
+.add-amount-row input:focus { outline: none; border-bottom: 2px solid var(--accent); }
+.add-block { display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #E0E1EA; background: var(--card); color: var(--text); font-size: 14px; cursor: pointer; }
+.chip[aria-checked="true"] { border: 1.5px solid var(--accent); background: var(--accent-soft); color: #3F2FC0; font-weight: 600; }
+.chip-add { border-style: dashed; color: var(--accent); }
+.add-newacc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.add-newacc input { min-height: 44px; border-radius: 12px; border: 1px solid #D5D7E2; padding: 0 12px; font-size: 16px; color: var(--text); background: var(--card); min-width: 0; }
+.add-newacc .btn-small { grid-column: 1 / -1; }
+.btn-small { min-height: 44px; border: 0; border-radius: 12px; background: var(--accent-soft); color: #3F2FC0; font-size: 15px; font-weight: 600; cursor: pointer; }
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cat { min-height: 68px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 6px 2px; font-size: 12px; color: var(--text); cursor: pointer; }
+.cat[aria-checked="true"] { border: 1.5px solid var(--accent); background: #F6F5FF; }
+.cat-ico { width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.add-fields { display: flex; flex-direction: column; background: var(--bg); border-radius: 14px; padding: 0 14px; }
+.add-field { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; font-size: 15px; }
+.add-field + .add-field { border-top: 1px solid var(--line); }
+.add-field input { border: 0; background: transparent; text-align: right; font-size: 16px; color: var(--muted); min-width: 0; flex-grow: 1; font-family: var(--font); }
 
 /* Плашка «Есть новая версия» (R-21) */
 #update-banner {

@@ -14,6 +14,7 @@ import { getDb } from './data/store';
 import { META_MODE, mountOnboarding } from './screens/onboarding';
 import { mountHome, startHistory } from './screens/home';
 import { setupAutoUpdate } from './ui/update';
+import { mountAddSheet } from './screens/add';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -26,13 +27,34 @@ const NOTES: Record<string, string> = {
 const screen = document.getElementById('screen')!;
 const tabs = document.getElementById('tabs')!;
 
+let closeSheet: (() => void) | null = null;
+
 function show(): void {
   if (document.body.classList.contains('no-tabs')) return;
   if (location.hash === '#/add') {
-    // Шторка «Новая операция» — задача R-10
-    history.replaceState(null, '', '#/' + tabFromHash(sessionStorage.getItem('lastTab') ?? ''));
+    // Шторка «Новая операция» поверх текущей вкладки (R-10)
+    const last = tabFromHash(sessionStorage.getItem('lastTab') ?? '');
+    if (!screen.hasChildNodes()) renderTab(last);
+    if (!closeSheet) {
+      closeSheet = () => {}; // занято, пока открывается
+      getDb().then((db) => {
+        closeSheet = mountAddSheet(document.body, {
+          db,
+          onClose: () => {
+            closeSheet = null;
+            if (location.hash === '#/add') history.replaceState(null, '', '#/' + last);
+            renderTab(tabFromHash(location.hash)); // перерисовать — новая операция видна сразу
+          },
+        });
+      });
+    }
+    return;
   }
-  const id = tabFromHash(location.hash);
+  closeSheet?.(); // ушли со шторки кнопкой «назад»
+  renderTab(tabFromHash(location.hash));
+}
+
+function renderTab(id: ReturnType<typeof tabFromHash>): void {
   sessionStorage.setItem('lastTab', id);
   const tab = TABS.find((t) => t.id === id)!;
   unmount?.();
