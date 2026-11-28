@@ -46,7 +46,7 @@ export function mountBudget(root: HTMLElement, { db, now = () => Math.floor(Date
       const open = editing === r.categoryId;
       return `<li class="bud-row">
         <button type="button" class="bud-head" data-edit="${r.categoryId}" aria-expanded="${open}">
-          <span class="cat-ico" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
+          <span class="cat-ico" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
           <span class="bud-name">${esc(c.name)}</span>
           <span class="bud-sum${r.warn ? ' is-warn' : ''}">${esc(money(r.spent).replace(/ ₴$/, ''))} / ${esc(money(r.limit))}</span>
         </button>
@@ -59,7 +59,7 @@ export function mountBudget(root: HTMLElement, { db, now = () => Math.floor(Date
       const open = editing === f.categoryId;
       return `<li class="bud-row">
         <div class="bud-free">
-          <span class="cat-ico" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
+          <span class="cat-ico" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
           <span class="op-main"><span class="bud-name">${esc(c.name)}</span><span class="op-meta">${esc(money(f.spent))} за ${MONTHS_PREP[month]}</span></span>
           ${open ? '' : `<button type="button" class="bud-add" data-edit="${f.categoryId}">+ Лимит</button>`}
         </div>

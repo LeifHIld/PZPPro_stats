@@ -61,7 +61,7 @@ export function mountAddSheet(host: HTMLElement, { db, onClose, now = () => Math
           ${GRID.map((id) => {
             const c = category(id);
             return `<button type="button" role="radio" class="cat" data-cat="${id}" aria-checked="${id === categoryId}">
-              <span class="cat-ico" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>${esc(c.name)}</button>`;
+              <span class="cat-ico" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>${esc(c.name)}</button>`;
           }).join('')}
         </div>
       </div>

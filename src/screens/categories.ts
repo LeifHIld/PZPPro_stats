@@ -54,7 +54,7 @@ export function mountCategories(root: HTMLElement, { db, now = () => Math.floor(
       <h2 class="acc-h2 cat-h2">Все категории · ${MONTHS_IN[d.getMonth()]}</h2>
       <ul class="acc-list">${CATEGORIES.map((c) => {
         const n = counts.get(c.id) ?? 0;
-        return `<li class="cat-row"><span class="cat-ico" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(c.name[0])}</span><span class="cat-row-name">${esc(c.name)}</span><span class="acc-muted">${n} ${opsWord(n)}</span></li>`;
+        return `<li class="cat-row"><span class="cat-ico" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(c.name[0])}</span><span class="cat-row-name">${esc(c.name)}</span><span class="acc-muted">${n} ${opsWord(n)}</span></li>`;
       }).join('')}</ul>`;
 
     root.querySelectorAll<HTMLButtonElement>('[data-rule]').forEach((b) =>

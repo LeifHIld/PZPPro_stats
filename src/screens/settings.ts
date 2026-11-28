@@ -1,5 +1,5 @@
 // Экран «Настройки» (макет M-001 «Настройки», задача R-18): Monobank, траты, данные.
-// Тема — задача R-19.
+// Тема — R-19 (src/ui/theme.ts).
 
 import type { Db } from '../data/db';
 import { accountsFromClientInfo, fetchClientInfo, MonoError } from '../mono/client';
@@ -8,6 +8,7 @@ import { META_MODE, META_TOKEN } from './onboarding';
 import { backupFileName, makeBackup, META_LAST_EXPORT, parseBackup, restoreBackup, shareFile } from '../data/backup';
 import { startHistory } from './home';
 import { esc, money, updatedAt } from '../ui/format';
+import { getTheme, setTheme, type Theme } from '../ui/theme';
 
 interface Options {
   db: Db;
@@ -90,6 +91,13 @@ export function mountSettings(
         <a class="set-row set-link" href="#/budget"><span>Бюджет на месяц</span><span class="acc-muted">${limit ? esc(money(limit)) + ' ' : ''}›</span></a>
       </div>
 
+      <h2 class="acc-h2 cat-h2" id="set-theme-label">Тема</h2>
+      <div class="seg set-theme" role="radiogroup" aria-labelledby="set-theme-label">
+        ${(['light', 'auto', 'dark'] as Theme[])
+          .map((v) => `<button type="button" role="radio" data-theme-set="${v}" aria-checked="${getTheme() === v}">${{ light: 'Светлая', auto: 'Как в iPhone', dark: 'Тёмная' }[v]}</button>`)
+          .join('')}
+      </div>
+
       <h2 class="acc-h2 cat-h2">Данные</h2>
       <div class="set-group">
         <button class="set-row set-btn" id="set-export" type="button"><span>Экспорт в файл</span><span class="acc-muted">${lastExport ? 'последний ' + esc(updatedAt(lastExport, t).replace(/ в \d\d:\d\d$/, '')) : 'ещё не делали'}</span></button>
@@ -101,6 +109,12 @@ export function mountSettings(
       ${mono ? `<button class="set-danger" id="set-disconnect" type="button">Отключить Monobank</button>` : ''}`;
 
     const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id);
+    root.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) =>
+      b.addEventListener('click', () => {
+        setTheme(b.dataset.themeSet as Theme);
+        root.querySelectorAll('[data-theme-set]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      }),
+    );
     $('set-token-open')?.addEventListener('click', () => {
       editingToken = !editingToken;
       message = null;

@@ -67,7 +67,7 @@ export function mountGoals(root: HTMLElement, { db, now = () => Math.floor(Date.
       const meta = g.month ? `${signed(g.month)} за ${monthName}` : `за ${monthName} без пополнений`;
       return `<article class="goal">
         <div class="goal-top">
-          <span class="goal-pct" style="background:${p.tint};color:${p.color}">${g.pct}%</span>
+          <span class="goal-pct" style="--t:${p.tint};--c:${p.color}">${g.pct}%</span>
           <span class="op-main"><span class="goal-name">${esc(g.jar.name)}</span><span class="op-meta">${esc(meta)}</span></span>
         </div>
         <div class="bar" role="progressbar" aria-label="${esc(g.jar.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}"><div style="width:${g.pct}%;background:${p.color}"></div></div>

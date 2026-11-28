@@ -16,7 +16,7 @@ export function opRow(o: Operation, accounts: Account[], now: number, timeOnly =
   const meta = [c.name, time, acc?.kind === 'manual' ? acc.name : ''].filter(Boolean).join(' · ');
   const sum = transfer ? money(Math.abs(o.amount)) : (o.amount > 0 ? '+' : '') + money(o.amount);
   return `<li><button type="button" class="op${transfer ? ' is-transfer' : ''}" data-op="${esc(o.id)}">
-    <span class="op-ava" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(letter)}</span>
+    <span class="op-ava" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(letter)}</span>
     <span class="op-main"><span class="op-name">${esc(o.description)}</span><span class="op-meta">${esc(meta)}</span></span>
     <span class="op-sum${income ? ' is-income' : ''}">${esc(sum)}</span>
   </button></li>`;

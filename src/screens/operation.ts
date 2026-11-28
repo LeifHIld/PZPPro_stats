@@ -13,7 +13,7 @@ interface Options {
   now?: () => number;
 }
 
-const CHECK = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5847E0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const CHECK = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 
 /** Какие категории предлагать: для прихода — доходы и накопления, для траты — траты и накопления. */
 export function choices(op: Operation): string[] {
@@ -55,7 +55,7 @@ export function mountOperationSheet(host: HTMLElement, { db, opId, onClose, now 
         <div class="sheet-grab" aria-hidden="true"></div>
         <div class="sheet-head"><span></span><span></span><button class="btn-link op-done" id="op-done" type="button">Готово</button></div>
         <div class="op-hero">
-          <span class="op-hero-ava" style="background:${c0.tint};color:${c0.color}" aria-hidden="true">${esc((shopName.trim()[0] ?? '•').toUpperCase())}</span>
+          <span class="op-hero-ava" style="--t:${c0.tint};--c:${c0.color}" aria-hidden="true">${esc((shopName.trim()[0] ?? '•').toUpperCase())}</span>
           <h1 id="op-title" class="op-hero-name">${esc(shopName)}</h1>
           <div class="op-hero-sum">${esc((op.amount > 0 ? '+' : '') + money(op.amount))}</div>
         </div>
@@ -73,7 +73,7 @@ export function mountOperationSheet(host: HTMLElement, { db, opId, onClose, now 
               .map((id) => {
                 const c = category(id);
                 return `<button type="button" role="radio" class="op-cat" data-cat="${id}" aria-checked="${id === selected}">
-                  <span class="cat-ico" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
+                  <span class="cat-ico" style="--t:${c.tint};--c:${c.color}" aria-hidden="true">${esc(c.name[0])}</span>
                   <span class="op-cat-name">${esc(c.name)}</span><span class="op-cat-check">${CHECK}</span></button>`;
               })
               .join('')}
