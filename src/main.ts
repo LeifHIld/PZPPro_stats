@@ -20,6 +20,7 @@ import { mountGoals } from './screens/goals';
 import { mountCategories } from './screens/categories';
 import { mountBudget } from './screens/budget';
 import { mountOperations } from './screens/operations';
+import { mountAnalytics } from './screens/analytics';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -97,6 +98,8 @@ function renderTab(id: ReturnType<typeof tabFromHash>): void {
     mount((db) => mountHome(screen, { db }));
   } else if (id === 'accounts') {
     mount((db) => mountAccounts(screen, { db }));
+  } else if (id === 'analytics') {
+    mount((db) => mountAnalytics(screen, { db }));
   } else if (id === 'goals') {
     mount((db) => mountGoals(screen, { db }));
   } else {

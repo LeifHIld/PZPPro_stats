@@ -311,6 +311,41 @@ button.op { width: 100%; border: 0; background: transparent; text-align: left; f
 .ops-empty p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
 .ops-empty .btn-small { padding: 0 18px; }
 
+/* Аналитика (R-16, M-001) */
+.an-month { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; background: var(--card); border-radius: 16px; padding: 4px; }
+.an-arrow { width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); font-size: 22px; cursor: pointer; }
+.an-arrow:disabled { color: #B4B7C6; cursor: default; }
+.an-month-name { font-size: 15px; font-weight: 600; }
+.an-card { display: flex; flex-direction: column; gap: 14px; }
+.an-top { display: flex; align-items: center; gap: 16px; }
+.an-donut { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.an-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.an-center span { font-size: 11px; color: var(--muted); }
+.an-center b { font-family: var(--font-head); font-size: 16px; font-weight: 800; }
+.an-cmp { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.an-cmp-label { font-size: 13px; color: var(--muted); }
+.an-cmp-sum { font-family: var(--font-head); font-size: 20px; font-weight: 800; }
+.an-cmp-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.an-list { margin: 0; padding: 0; list-style: none; }
+.an-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--track); font-size: 15px; }
+.an-dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
+.an-name { flex-grow: 1; min-width: 0; }
+.an-name .acc-muted { font-size: 13px; }
+.an-delta { font-size: 12px; font-weight: 600; min-width: 52px; text-align: right; }
+.an-sum { font-weight: 600; min-width: 80px; text-align: right; white-space: nowrap; }
+.an-bars { display: grid; gap: 10px; align-items: end; height: 150px; }
+.an-bars-months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.an-bars-days { gap: 2px; }
+.an-bar { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.an-bar-col { width: 100%; border-radius: 8px; background: #D9D6FA; }
+.an-bars-days .an-bar-col { border-radius: 3px; background: var(--accent); }
+.an-bar.is-sel .an-bar-col { background: var(--accent); }
+.an-bar-top { font-size: 10px; color: var(--muted); }
+.an-bar-label { font-size: 12px; color: var(--muted); min-height: 15px; }
+.an-bars-days .an-bar-label { font-size: 10px; }
+.an-bar.is-sel .an-bar-label { color: var(--text); font-weight: 600; }
+.an-avg { margin: 0; font-size: 13px; color: var(--muted); }
+
 /* Плашка «Есть новая версия» (R-21) */
 #update-banner {
   position: fixed; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 12px); z-index: 10;
