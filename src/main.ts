@@ -19,6 +19,7 @@ import { mountAccounts } from './screens/accounts';
 import { mountGoals } from './screens/goals';
 import { mountCategories } from './screens/categories';
 import { mountBudget } from './screens/budget';
+import { mountOperations } from './screens/operations';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -37,6 +38,7 @@ type DbT = Awaited<ReturnType<typeof getDb>>;
 const PAGES: Record<string, { title: string; mount: (root: HTMLElement, db: DbT) => () => void }> = {
   '#/categories': { title: 'Категории', mount: (root, db) => mountCategories(root, { db }) },
   '#/budget': { title: 'Бюджет', mount: (root, db) => mountBudget(root, { db }) },
+  '#/operations': { title: 'Операции', mount: (root, db) => mountOperations(root, { db }) },
 };
 
 function show(): void {

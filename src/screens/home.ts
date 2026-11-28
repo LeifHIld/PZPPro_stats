@@ -10,6 +10,9 @@ import { esc, greeting, longDate, money, updatedAt, when } from '../ui/format';
 import { category } from '../data/categories';
 import { recategorizeAll } from '../data/categorize';
 import { mountOperationSheet } from './operation';
+import { balanceSeries, changePct, chartPath, prevMonthSpan, totalBalance, totals } from '../data/overview';
+import { budgetSummary } from '../data/budget';
+import { opRow } from '../ui/opRow';
 import { ensureHistory, META_HISTORY_STATE, progressOf, runHistory, type HistoryProgress, type HistoryState } from '../mono/history';
 
 interface Options {
@@ -24,8 +27,10 @@ interface Options {
 let running: Promise<void> | null = null;
 let progress: SyncProgress | null = null;
 let lastError: string | null = null;
-let showTransfers = false;
+let period: 'week' | 'month' = 'month';
 let recategorized = false;
+const MONTH_SHORT = ['янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'нояб.', 'дек.'];
+const MONTH_PREP = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((f) => f());
 
@@ -124,11 +129,13 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
       await recategorizeAll(db);
     }
     const t = now();
-    const [mode, lastSync, accounts, ops] = await Promise.all([
+    const prev = prevMonthSpan(t);
+    const [mode, lastSync, accounts, ops, budgets] = await Promise.all([
       db.getMeta<string>(META_MODE),
       db.getMeta<number>(META_LAST_SYNC),
       db.accounts(),
-      db.operationsBetween(t - MONTH, t + 60),
+      db.operationsBetween(Math.min(prev.from, t - MONTH), t + 60),
+      db.budgets(),
     ]);
     if (!active) return; // экран уже сменили
     const mono = mode === 'mono';
@@ -143,25 +150,33 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
           ? 'Ещё не обновляли — нажмите кнопку справа'
           : '';
 
-    // Переводы в банки и округления — накопления: в списке скрыты (решение D-02)
-    const isTransfer = (o: Operation) => category(o.categoryId).kind === 'savings';
-    const hidden = ops.filter(isTransfer).length;
-    const visible = showTransfers ? ops : ops.filter((o) => !isTransfer(o));
+    // Последние операции — без переводов в банки (решение D-02); все — на экране «Операции»
+    const recent = ops.filter((o) => o.time > t - MONTH && category(o.categoryId).kind !== 'savings').slice(0, 5);
 
-    const row = (o: Operation) => {
-      const c = category(o.categoryId);
-      const income = c.kind === 'income';
-      const transfer = c.kind === 'savings';
-      const letter = (o.description.trim()[0] ?? '•').toUpperCase();
-      const acc = accounts.find((a) => a.id === o.accountId);
-      const meta = [c.name, when(o.time, t), acc?.kind === 'manual' ? acc.name : ''].filter(Boolean).join(' · ');
-      const sum = transfer ? money(Math.abs(o.amount)) : (o.amount > 0 ? '+' : '') + money(o.amount);
-      return `<li><button type="button" class="op${transfer ? ' is-transfer' : ''}" data-op="${esc(o.id)}">
-        <span class="op-ava" style="background:${c.tint};color:${c.color}" aria-hidden="true">${esc(letter)}</span>
-        <span class="op-main"><span class="op-name">${esc(o.description)}</span><span class="op-meta">${esc(meta)}</span></span>
-        <span class="op-sum${income ? ' is-income' : ''}">${esc(sum)}</span>
-      </button></li>`;
+    // Баланс и график
+    const total = totalBalance(accounts);
+    const series = balanceSeries(accounts, ops, t, period === 'week' ? 7 : 30);
+    const startV = series[0].v;
+    const delta = changePct(total, startV);
+    const W = 320;
+    const H = 110;
+    const chart = chartPath(series.map((p) => p.v), W, H);
+
+    // Итоги месяца и сравнение с тем же отрезком прошлого месяца
+    const cur = totals(ops, prev.monthStart, t + 60);
+    const old = totals(ops, prev.from, prev.to);
+    const monthShort = MONTH_SHORT[new Date(prev.from * 1000).getMonth()];
+    const cmp = (a: number, b: number, upIsBad: boolean) => {
+      const p = changePct(a, b);
+      if (p === null) return `<span class="tile-note">нет данных за ${monthShort}</span>`;
+      const bad = upIsBad ? p > 0 : p < 0;
+      return `<span class="tile-note ${bad ? 'is-warn' : 'is-good'}">${p > 0 ? '+' : ''}${p} % к ${monthShort}</span>`;
     };
+    const savingsShare = cur.income > 0 ? Math.round((cur.savings / cur.income) * 100) : null;
+
+    // Бюджет
+    const bud = budgetSummary(budgets, ops.filter((o) => o.time >= prev.monthStart), t);
+    const monthName = MONTH_PREP[new Date(t * 1000).getMonth()];
 
     root.innerHTML = `
       <div class="home-head">
@@ -181,22 +196,61 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
             </div>`
           : ''
       }
-      <section class="card">
-        <h2 class="card-title">Операции за месяц</h2>
+      <section class="card bal">
+        <div class="bal-top">
+          <span class="acc-muted bal-label">Общий баланс</span>
+          <div class="seg seg-small" role="radiogroup" aria-label="Период графика">
+            <button type="button" role="radio" data-period="week" aria-checked="${period === 'week'}">Неделя</button>
+            <button type="button" role="radio" data-period="month" aria-checked="${period === 'month'}">Месяц</button>
+          </div>
+        </div>
+        <div class="bal-sum">${esc(money(total))}</div>
         ${
-          visible.length
-            ? `<ul class="ops">${visible.map(row).join('')}</ul>`
-            : `<p class="empty">${mono ? 'Операций пока нет. Нажмите «Обновить» вверху справа.' : 'Операций пока нет. Добавьте трату кнопкой «+».'}</p>`
+          delta !== null
+            ? `<div class="bal-delta ${delta >= 0 ? 'is-good' : 'is-warn'}">${delta >= 0 ? '↑' : '↓'} ${Math.abs(delta)} % <span class="acc-muted">за ${period === 'week' ? 'неделю' : '30 дней'}</span></div>`
+            : ''
         }
         ${
-          hidden
-            ? `<button class="btn-link ops-toggle" id="home-transfers" type="button" aria-expanded="${showTransfers}">${
-                showTransfers ? 'Скрыть переводы в банки' : `Показать переводы в банки (${hidden})`
-              }</button>`
+          chart.d
+            ? `<svg class="bal-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Баланс за ${period === 'week' ? 'неделю' : '30 дней'}: было ${esc(money(startV))}, сейчас ${esc(money(total))}">
+                <path d="${chart.d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="bal-axis"><span>${esc(when(series[0].t, t).replace(/, \d\d:\d\d$/, ''))}</span><span>сейчас</span></div>`
             : ''
         }
       </section>
-      <a class="home-link" href="#/budget"><span>Бюджет на месяц</span><span class="acc-muted" aria-hidden="true">›</span></a>`;
+
+      <div class="tiles">
+        <div class="tile"><span class="tile-label">Доходы</span><span class="tile-sum">${esc(money(cur.income))}</span>${cmp(cur.income, old.income, false)}</div>
+        <div class="tile"><span class="tile-label">Расходы</span><span class="tile-sum">${esc(money(cur.expense))}</span>${cmp(cur.expense, old.expense, true)}</div>
+        <div class="tile"><span class="tile-label">Накопления</span><span class="tile-sum">${esc(money(cur.savings))}</span><span class="tile-note">${savingsShare !== null ? `${savingsShare} % дохода` : 'за месяц'}</span></div>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Последние операции</h2><a class="card-link" href="#/operations">Все</a></div>
+        ${
+          recent.length
+            ? `<ul class="ops">${recent.map((o) => opRow(o, accounts, t)).join('')}</ul>`
+            : `<p class="empty">${mono ? 'Операций пока нет. Нажмите «Обновить» вверху справа.' : 'Операций пока нет. Добавьте трату кнопкой «+».'}</p>`
+        }
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Бюджет на ${monthName}</h2><a class="card-link" href="#/budget">${bud.rows.length ? 'Изменить' : 'Задать'}</a></div>
+        ${
+          bud.rows.length
+            ? `<div class="hb-total"><span class="acc-muted">Всего потрачено</span><span><b>${esc(money(bud.spent))}</b> <span class="acc-muted">из ${esc(money(bud.limit))}</span></span></div>
+               <div class="bar"><div style="width:${Math.min(100, Math.round((bud.spent / bud.limit) * 100))}%;background:${bud.spent / bud.limit >= 0.9 ? 'var(--warn)' : 'var(--accent)'}"></div></div>
+               ${bud.rows
+                 .map((r) => {
+                   const c = category(r.categoryId);
+                   return `<div class="hb-row"><div class="hb-line"><span>${esc(c.name)}</span><span class="${r.warn ? 'is-warn' : 'acc-muted'}">${esc(money(r.spent).replace(/\u00A0₴$/, ''))} / ${esc(money(r.limit))}</span></div>
+                     <div class="bar bar-thin"><div style="width:${Math.min(100, r.pct)}%;background:${r.warn ? 'var(--warn)' : c.color}"></div></div></div>`;
+                 })
+                 .join('')}`
+            : `<p class="empty">Лимитов пока нет. Задайте лимиты по категориям — и здесь будет видно, сколько уже потрачено.</p>`
+        }
+      </section>`;
 
     root.querySelector('#home-refresh')?.addEventListener('click', start);
     root.querySelector('#home-retry')?.addEventListener('click', start);
@@ -206,10 +260,12 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
         mountOperationSheet(document.body, { db, opId: b.dataset.op!, now, onClose: (changed) => changed && void render() }),
       ),
     );
-    root.querySelector('#home-transfers')?.addEventListener('click', () => {
-      showTransfers = !showTransfers;
-      void render();
-    });
+    root.querySelectorAll<HTMLButtonElement>('[data-period]').forEach((b) =>
+      b.addEventListener('click', () => {
+        period = b.dataset.period as 'week' | 'month';
+        void render();
+      }),
+    );
   };
 
   const start = async () => {
