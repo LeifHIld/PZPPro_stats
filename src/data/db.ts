@@ -188,6 +188,47 @@ export class Db {
     });
   }
 
+  // ---------- всё сразу: для экспорта и импорта (R-18) ----------
+
+  /** Все данные: хранилища целиком, служебные значения — парами [ключ, значение]. */
+  dumpAll(): Promise<{ operations: Operation[]; accounts: Account[]; rules: CategoryRule[]; budgets: Budget[]; meta: [string, unknown][] }> {
+    return this.run(['operations', 'accounts', 'rules', 'budgets', 'meta'], 'readonly', async (tx) => {
+      const all = (s: StoreName) => done(tx.objectStore(s).getAll());
+      const metaStore = tx.objectStore('meta');
+      const [operations, accounts, rules, budgets, keys, values] = await Promise.all([
+        all('operations'), all('accounts'), all('rules'), all('budgets'), done(metaStore.getAllKeys()), done(metaStore.getAll()),
+      ]);
+      return {
+        operations: operations as Operation[],
+        accounts: accounts as Account[],
+        rules: rules as CategoryRule[],
+        budgets: budgets as Budget[],
+        meta: (keys as IDBValidKey[]).map((k, i) => [String(k), values[i]] as [string, unknown]),
+      };
+    });
+  }
+
+  /**
+   * Заменяет данные одной записью (всё или ничего). Служебные значения из `keepMeta` остаются
+   * прежними — например, токен: его нет в файле экспорта.
+   */
+  replaceAll(
+    d: { operations: Operation[]; accounts: Account[]; rules: CategoryRule[]; budgets: Budget[]; meta: [string, unknown][] },
+    keepMeta: string[],
+  ): Promise<void> {
+    return this.run(['operations', 'accounts', 'rules', 'budgets', 'meta'], 'readwrite', async (tx) => {
+      const meta = tx.objectStore('meta');
+      const kept = await Promise.all(keepMeta.map(async (k) => [k, await done(meta.get(k))] as const));
+      for (const s of ['operations', 'accounts', 'rules', 'budgets', 'meta'] as StoreName[]) tx.objectStore(s).clear();
+      for (const o of d.operations) tx.objectStore('operations').put(o);
+      for (const a of d.accounts) tx.objectStore('accounts').put(a);
+      for (const r of d.rules) tx.objectStore('rules').put(r);
+      for (const b of d.budgets) tx.objectStore('budgets').put(b);
+      for (const [k, v] of d.meta) if (!keepMeta.includes(k)) meta.put(v, k);
+      for (const [k, v] of kept) if (v !== undefined) meta.put(v, k);
+    });
+  }
+
   // ---------- прочее (токен, время обновления…) ----------
 
   getMeta<T>(key: string): Promise<T | undefined> {

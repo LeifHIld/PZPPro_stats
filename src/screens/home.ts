@@ -102,7 +102,8 @@ function historyCard(h: HistoryProgress): string {
 }
 
 const REFRESH_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>`;
-const ALERT_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>`;
+const SETTINGS_ICON = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>`;
+const ALERT_ICON =`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>`;
 
 export function errorText(e: unknown, online: boolean): string {
   if (e instanceof MonoError) {
@@ -184,7 +185,10 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
           <div class="eyebrow">${esc(longDate(t))}</div>
           <h1 class="home-greet">${esc(greeting(t))}</h1>
         </div>
-        ${mono ? `<button class="icon-btn" id="home-refresh" type="button" aria-label="Обновить из Monobank"${progress || loadingHistory ? ` disabled${progress ? ' aria-busy="true"' : ''}` : ''}>${REFRESH_ICON}</button>` : ''}
+        <div class="home-btns">
+          ${mono ? `<button class="icon-btn" id="home-refresh" type="button" aria-label="Обновить из Monobank"${progress || loadingHistory ? ` disabled${progress ? ' aria-busy="true"' : ''}` : ''}>${REFRESH_ICON}</button>` : ''}
+          <a class="icon-btn" href="#/settings" aria-label="Настройки">${SETTINGS_ICON}</a>
+        </div>
       </div>
       ${status ? `<p class="sync-status" aria-live="polite">${esc(status)}</p>` : ''}
       ${history ? historyCard(history) : ''}

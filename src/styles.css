@@ -86,6 +86,8 @@ body.no-tabs #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
   width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--text);
   display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; flex-shrink: 0;
 }
+.home-btns { display: flex; gap: 8px; }
+a.icon-btn { text-decoration: none; }
 .icon-btn[aria-busy="true"] svg { animation: spin 1s linear infinite; }
 .icon-btn:disabled { cursor: default; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -345,6 +347,21 @@ button.op { width: 100%; border: 0; background: transparent; text-align: left; f
 .an-bars-days .an-bar-label { font-size: 10px; }
 .an-bar.is-sel .an-bar-label { color: var(--text); font-weight: 600; }
 .an-avg { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Настройки (R-18, M-001) */
+.set-msg { margin: 12px 0 0; }
+.set-group { background: var(--card); border-radius: 18px; padding: 0 16px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 15px; color: var(--text); text-decoration: none; }
+.set-group > .set-row + .set-row, .set-group > .set-token-form + .set-row, .set-group > .set-row + .set-token-form { border-top: 1px solid var(--track); }
+.set-mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+.set-ok { font-size: 12px; font-weight: 600; color: var(--green); background: #E3F4EC; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+.set-inline { padding: 0; min-height: 44px; }
+.set-btn { width: 100%; border: 0; background: transparent; padding: 0; text-align: left; color: var(--accent); cursor: pointer; font-family: var(--font); }
+.set-btn .acc-muted { font-size: 13px; }
+.set-token-form { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
+.ob-hint, .set-token-form .ob-hint { margin: 0; font-size: 12px; color: var(--muted); }
+.set-token-form a { color: var(--accent); }
+.set-danger { width: 100%; margin-top: 16px; min-height: 50px; border: 0; border-radius: 18px; background: var(--card); color: #B42318; font-size: 15px; cursor: pointer; }
 
 /* Плашка «Есть новая версия» (R-21) */
 #update-banner {
