@@ -18,6 +18,7 @@ import { mountAddSheet } from './screens/add';
 import { mountAccounts } from './screens/accounts';
 import { mountGoals } from './screens/goals';
 import { mountCategories } from './screens/categories';
+import { mountBudget } from './screens/budget';
 
 // Пока экраны пустые: их наполнят задачи этапов Б–Г.
 const NOTES: Record<string, string> = {
@@ -31,6 +32,12 @@ const screen = document.getElementById('screen')!;
 const tabs = document.getElementById('tabs')!;
 
 let closeSheet: (() => void) | null = null;
+
+type DbT = Awaited<ReturnType<typeof getDb>>;
+const PAGES: Record<string, { title: string; mount: (root: HTMLElement, db: DbT) => () => void }> = {
+  '#/categories': { title: 'Категории', mount: (root, db) => mountCategories(root, { db }) },
+  '#/budget': { title: 'Бюджет', mount: (root, db) => mountBudget(root, { db }) },
+};
 
 function show(): void {
   if (document.body.classList.contains('no-tabs')) return;
@@ -54,17 +61,19 @@ function show(): void {
     return;
   }
   closeSheet?.(); // ушли со шторки кнопкой «назад»
-  if (location.hash === '#/categories') {
-    // Экран «Категории» (из шторки операции, позже — из Настроек)
+  // Экраны без своей вкладки: «Категории», «Бюджет»
+  const page = PAGES[location.hash];
+  if (page) {
     unmount?.();
     unmount = null;
     const seq = ++renderSeq;
     screen.innerHTML = '';
     getDb().then((db) => {
-      if (seq === renderSeq) unmount = mountCategories(screen, { db });
+      if (seq === renderSeq) unmount = page.mount(screen, db);
     });
     tabs.innerHTML = renderTabs(tabFromHash(sessionStorage.getItem('lastTab') ?? ''));
-    document.title = 'Категории · Stats';
+    document.title = `${page.title} · Stats`;
+    window.scrollTo(0, 0);
     return;
   }
   renderTab(tabFromHash(location.hash));

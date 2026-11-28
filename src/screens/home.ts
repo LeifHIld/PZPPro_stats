@@ -195,7 +195,8 @@ export function mountHome(root: HTMLElement, opts: Options): () => void {
               }</button>`
             : ''
         }
-      </section>`;
+      </section>
+      <a class="home-link" href="#/budget"><span>Бюджет на месяц</span><span class="acc-muted" aria-hidden="true">›</span></a>`;
 
     root.querySelector('#home-refresh')?.addEventListener('click', start);
     root.querySelector('#home-retry')?.addEventListener('click', start);

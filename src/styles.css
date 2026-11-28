@@ -234,6 +234,33 @@ button.op { width: 100%; border: 0; background: transparent; text-align: left; f
 .rule-x { width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .cat-row-name { flex-grow: 1; font-size: 15px; }
 
+/* Бюджет (R-13, M-002) */
+.is-warn { color: var(--warn); }
+.bud-total { display: flex; flex-direction: column; gap: 8px; }
+.bud-total-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
+.bud-total-top .acc-muted { font-size: 14px; }
+.bud-big { font-family: var(--font-head); font-size: 26px; font-weight: 800; }
+.bud-big span { font-size: 16px; color: var(--muted); font-weight: 600; }
+.bar-thin, .bar-thin > div { height: 6px; }
+.bud-row { padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.bud-row + .bud-row { border-top: 1px solid var(--track); }
+.bud-head { display: flex; align-items: center; gap: 12px; min-height: 40px; border: 0; background: transparent; padding: 0; text-align: left; color: var(--text); cursor: pointer; width: 100%; }
+.bud-name { flex-grow: 1; font-size: 15px; font-weight: 500; }
+.bud-sum { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.bud-free { display: flex; align-items: center; gap: 12px; }
+.bud-add { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px dashed #C9C4F5; background: transparent; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+.bud-edit { display: flex; flex-direction: column; gap: 10px; background: var(--bg); border-radius: 14px; padding: 12px; }
+.bud-edit-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+.bud-input { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1.5px solid var(--accent); border-radius: 10px; padding: 0 10px; min-height: 40px; }
+.bud-input input { width: 80px; border: 0; background: transparent; text-align: right; font-size: 16px; font-weight: 600; color: var(--text); }
+.bud-input input:focus { outline: none; }
+.bud-edit-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bud-edit-btns button { min-height: 40px; border: 0; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.bud-remove { background: var(--card); color: #B42318; }
+.bud-cancel { background: var(--card); color: var(--text); }
+.bud-save { background: var(--accent); color: #FFFFFF; font-weight: 600; }
+.home-link { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; min-height: 52px; padding: 0 18px; background: var(--card); border-radius: 18px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; }
+
 /* Плашка «Есть новая версия» (R-21) */
 #update-banner {
   position: fixed; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 12px); z-index: 10;
