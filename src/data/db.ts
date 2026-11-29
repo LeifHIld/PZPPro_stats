@@ -4,7 +4,8 @@
 // тогда при обновлении приложения данные сохраняются. Новый раздел (например, «Тренировки»)
 // — это новый шаг с новыми хранилищами, без переделки старых.
 
-import type { Account, Budget, CategoryRule, Operation } from './types';
+import type { Account, Budget, CategoryRule, Operation, Program, Workout } from './types';
+import type { Exercise } from './exercises';
 
 export const DB_NAME = 'stats';
 
@@ -22,9 +23,16 @@ export const MIGRATIONS: Migration[] = [
     db.createObjectStore('budgets', { keyPath: 'categoryId' });
     db.createObjectStore('meta'); // ключ — значение: токен, дата обновления и т. п.
   },
+  // v2 — тренировки (план 002): свои упражнения, программы, тренировки
+  (db) => {
+    db.createObjectStore('exercises', { keyPath: 'id' });
+    db.createObjectStore('programs', { keyPath: 'id' });
+    const w = db.createObjectStore('workouts', { keyPath: 'id' });
+    w.createIndex('startedAt', 'startedAt');
+  },
 ];
 
-type StoreName = 'operations' | 'accounts' | 'rules' | 'budgets' | 'meta';
+type StoreName = 'operations' | 'accounts' | 'rules' | 'budgets' | 'meta' | 'exercises' | 'programs' | 'workouts';
 
 function done<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -186,6 +194,65 @@ export class Db {
     return this.run(['budgets'], 'readwrite', (tx) => {
       tx.objectStore('budgets').delete(categoryId);
     });
+  }
+
+  // ---------- тренировки (план 002, R-24) ----------
+
+  customExercises(): Promise<Exercise[]> {
+    return this.run(['exercises'], 'readonly', async (tx) => (await done(tx.objectStore('exercises').getAll())) as Exercise[]);
+  }
+
+  putExercise(ex: Exercise): Promise<void> {
+    return this.run(['exercises'], 'readwrite', (tx) => {
+      tx.objectStore('exercises').put(ex);
+    });
+  }
+
+  programs(): Promise<Program[]> {
+    return this.run(['programs'], 'readonly', async (tx) => {
+      const list = (await done(tx.objectStore('programs').getAll())) as Program[];
+      return list.sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+    });
+  }
+
+  putProgram(p: Program): Promise<void> {
+    return this.run(['programs'], 'readwrite', (tx) => {
+      tx.objectStore('programs').put(p);
+    });
+  }
+
+  deleteProgram(id: string): Promise<void> {
+    return this.run(['programs'], 'readwrite', (tx) => {
+      tx.objectStore('programs').delete(id);
+    });
+  }
+
+  getWorkout(id: string): Promise<Workout | undefined> {
+    return this.run(['workouts'], 'readonly', (tx) => done(tx.objectStore('workouts').get(id)) as Promise<Workout | undefined>);
+  }
+
+  putWorkout(w: Workout): Promise<void> {
+    return this.run(['workouts'], 'readwrite', (tx) => {
+      tx.objectStore('workouts').put(w);
+    });
+  }
+
+  deleteWorkout(id: string): Promise<void> {
+    return this.run(['workouts'], 'readwrite', (tx) => {
+      tx.objectStore('workouts').delete(id);
+    });
+  }
+
+  /** Тренировки, начатые в [from, to] (секунды), новые сверху. */
+  workoutsBetween(from: number, to: number): Promise<Workout[]> {
+    return this.run(['workouts'], 'readonly', async (tx) => {
+      const list = (await done(tx.objectStore('workouts').index('startedAt').getAll(IDBKeyRange.bound(from, to)))) as Workout[];
+      return list.reverse();
+    });
+  }
+
+  allWorkouts(): Promise<Workout[]> {
+    return this.workoutsBetween(0, Number.MAX_SAFE_INTEGER);
   }
 
   // ---------- всё сразу: для экспорта и импорта (R-18) ----------

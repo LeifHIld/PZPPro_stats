@@ -45,8 +45,8 @@ describe('хранилище на телефоне', () => {
     await v1.putOperations([op('a', 100)]);
     v1.close();
 
-    // Будущая версия: добавляется новое хранилище (например, «Тренировки»)
-    const v2 = await openDb(name, [...MIGRATIONS, (db) => db.createObjectStore('workouts', { keyPath: 'id' })]);
+    // Будущая версия: добавляется новое хранилище
+    const v2 = await openDb(name, [...MIGRATIONS, (db) => db.createObjectStore('future', { keyPath: 'id' })]);
     expect((await v2.getOperation('a'))?.description).toBe('Сільпо');
     v2.close();
   });

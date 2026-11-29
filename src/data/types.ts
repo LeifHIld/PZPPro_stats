@@ -37,6 +37,38 @@ export interface CategoryRule {
   at: number;
 }
 
+// ---------- Тренировки (план 002) ----------
+
+/** Программа: «День B — спина» и её упражнения по порядку. */
+export interface Program {
+  id: string;
+  name: string;
+  exerciseIds: string[];
+  order: number; // место в очереди A → B → C
+  createdAt: number;
+}
+
+/** Подход. Для веса: a — кг, b — повторы; для кардио: a — минуты, b — км. */
+export interface WorkoutSet {
+  a: number;
+  b: number;
+  done: boolean;
+}
+
+export interface WorkoutExercise {
+  exerciseId: string;
+  sets: WorkoutSet[];
+}
+
+export interface Workout {
+  id: string;
+  programId?: string;
+  name: string; // «День B — спина» или «Тренировка»
+  startedAt: number; // секунды
+  finishedAt?: number; // нет — тренировка идёт
+  exercises: WorkoutExercise[];
+}
+
 /** Лимит на месяц по категории. */
 export interface Budget {
   categoryId: string;
