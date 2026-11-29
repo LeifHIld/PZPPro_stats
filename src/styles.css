@@ -492,3 +492,16 @@ button.op { width: 100%; border: 0; background: transparent; text-align: left; f
 /* Переключатель темы в Настройках (R-19) */
 .set-theme { background: var(--card); }
 .set-theme button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+
+/* Разделы «Деньги | Тренировки | Работа» (план 002, R-22) */
+#sections { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 20px 0; }
+.secs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; }
+.secs .sec {
+  min-height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--muted); text-decoration: none;
+}
+.secs .sec.is-on { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
+body.has-sections #screen { padding-top: 16px; }
+body.tabs-hidden #tabs { display: none; }
+body.tabs-hidden #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+.soon { margin-top: 24px; background: var(--card); border-radius: 22px; padding: 20px; color: var(--muted); font-size: 15px; line-height: 1.45; }
