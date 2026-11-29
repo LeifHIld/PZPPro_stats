@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Идёт тренировка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 1250px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <a href="WorkoutToday.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5847E0; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>Свернуть</a>
+      <span style="font-family: Manrope, Inter, sans-serif; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums" aria-label="Идёт 42 минуты">42:15</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 26px; font-weight: 800">День B — спина</h1>
+      <div style="font-size: 13px; color: #5F6378">Начата в 18:20 · сделано 5 подходов из 10</div>
+    </div>
+
+    <sc-for list="{{exercises}}" as="ex" hint-placeholder-count="3">
+      <section style="background: #FFFFFF; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ex.name}}</h2>
+          <button aria-label="{{ex.menuLabel}}" style="width: 36px; height: 36px; border: 0; background: transparent; color: #5F6378; font-size: 20px">⋯</button>
+        </div>
+        <div style="font-size: 12px; color: #5F6378">В прошлый раз (22 нояб): <b style="color: #15162B">{{ex.last}}</b></div>
+        <div style="display: grid; grid-template-columns: 28px 1fr 1fr 44px; gap: 6px 8px; align-items: center; font-size: 12px; color: #5F6378">
+          <span>#</span><span>{{ex.col1}}</span><span>{{ex.col2}}</span><span></span>
+        </div>
+        <sc-for list="{{ex.sets}}" as="s" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: 28px 1fr 1fr 44px; gap: 8px; align-items: center">
+            <span style="font-size: 13px; color: #5F6378; text-align: center">{{s.n}}</span>
+            <input type="text" inputmode="decimal" value="{{s.a}}" aria-label="{{s.aLabel}}" style="min-height: 40px; border-radius: 10px; border: {{s.border}}; background: {{s.bg}}; text-align: center; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; color: {{s.color}}; min-width: 0; box-sizing: border-box">
+            <input type="text" inputmode="numeric" value="{{s.b}}" aria-label="{{s.bLabel}}" style="min-height: 40px; border-radius: 10px; border: {{s.border}}; background: {{s.bg}}; text-align: center; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; color: {{s.color}}; min-width: 0; box-sizing: border-box">
+            <button aria-label="{{s.doneLabel}}" aria-pressed="{{s.pressed}}" style="width: 44px; height: 40px; border-radius: 10px; border: 0; background: {{s.checkBg}}; color: {{s.checkFg}}; display: flex; align-items: center; justify-content: center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </button>
+          </div>
+        </sc-for>
+        <button style="min-height: 40px; border: 0; border-radius: 10px; background: #F3F4F9; color: #5847E0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">+ Подход</button>
+      </section>
+    </sc-for>
+
+    <a href="ExercisePicker.dc.html" style="min-height: 52px; border-radius: 16px; border: 1.5px dashed #C9C4F5; color: #5847E0; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">+ Упражнение</a>
+    <button style="min-height: 54px; border: 0; border-radius: 16px; background: #5847E0; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Закончить тренировку</button>
+    <button style="min-height: 44px; border: 0; background: transparent; color: #B42318; font-family: Inter, sans-serif; font-size: 15px">Отменить тренировку</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const set = (n, a, b, state, kind) => {
+      const done = state === 'done';
+      const next = state === 'next';
+      return {
+        n, a, b,
+        aLabel: (kind === 'cardio' ? 'Время, мин, подход ' : 'Вес, кг, подход ') + n,
+        bLabel: (kind === 'cardio' ? 'Дистанция, км, подход ' : 'Повторы, подход ') + n,
+        doneLabel: done ? 'Подход ' + n + ' сделан' : 'Отметить подход ' + n,
+        pressed: done ? 'true' : 'false',
+        border: next ? '1.5px solid #5847E0' : '1px solid #E6E7F0',
+        bg: done ? '#F3F4F9' : '#FFFFFF',
+        color: state === 'plan' ? '#B4B7C6' : '#15162B',
+        checkBg: done ? '#E3F4EC' : next ? '#5847E0' : '#F3F4F9',
+        checkFg: done ? '#0F7B55' : next ? '#FFFFFF' : '#B4B7C6',
+      };
+    };
+    const ex = (name, last, sets, kind) => ({ name, last, sets, menuLabel: 'Ещё: ' + name, col1: kind === 'cardio' ? 'мин' : kind === 'body' ? 'доп. вес, кг' : 'кг', col2: kind === 'cardio' ? 'км' : 'повторы' });
+    const exercises = [
+      ex('Тяга верхнего блока', '50×10 · 55×8 · 55×8', [set(1, '50', '10', 'done'), set(2, '55', '8', 'done'), set(3, '55', '8', 'next')]),
+      ex('Тяга штанги в наклоне', '60×8 · 60×8 · 60×7', [set(1, '60', '8', 'done'), set(2, '60', '8', 'plan'), set(3, '60', '8', 'plan')]),
+      ex('Подтягивания', '0×10 · 0×8 · 0×7', [set(1, '0', '10', 'done'), set(2, '0', '9', 'done'), set(3, '0', '8', 'plan')], 'body'),
+      ex('Бег', '20 мин · 3,1 км', [set(1, '20', '3,2', 'plan', 'cardio')], 'cardio'),
+    ];
+    return { exercises };
+  }
+}
+</script>
+</body>
+</html>

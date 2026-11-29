@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Прогресс</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 110px; display: flex; flex-direction: column; gap: 14px">
+    <div role="tablist" aria-label="Раздел" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+      <a href="Switcher.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Деньги</a>
+      <button role="tab" aria-selected="true" style="min-height: 38px; border: 0; border-radius: 10px; background: #ECEAFD; color: #3F2FC0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Тренировки</button>
+      <a href="Work.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Работа</a>
+    </div>
+    <h1 style="margin: 4px 0 0; font-family: Manrope, Inter, sans-serif; font-size: 28px; font-weight: 800">Прогресс</h1>
+
+    <label style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #5F6378">Упражнение</span>
+      <select style="min-height: 48px; border-radius: 14px; border: 1px solid #D5D7E2; background: #FFFFFF; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; color: #15162B">
+        <option>Жим лёжа</option><option>Тяга штанги в наклоне</option><option>Присед</option><option>Бег</option>
+      </select>
+    </label>
+
+    <section style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 14px; color: #5F6378">Рабочий вес (лучший подход)</div>
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-family: Manrope, Inter, sans-serif; font-size: 34px; font-weight: 800">70 кг</span>
+        <span style="font-size: 13px; font-weight: 600; color: #0F7B55">+10 кг за 2 месяца</span>
+      </div>
+      <svg width="310" height="120" viewBox="0 0 310 120" role="img" aria-label="Жим лёжа: с 60 до 70 кг с октября по ноябрь">
+        <path d="M0 100 L40 100 L80 88 L120 88 L160 70 L200 70 L240 52 L280 40 L310 20" fill="none" stroke="#5847E0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="310" cy="20" r="5" fill="#5847E0"></circle>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #5F6378"><span>1 окт</span><span>1 нояб</span><span>вчера</span></div>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{best}}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-top: 1px solid #EDEEF4">
+            <span style="color: #5F6378">{{b.date}}</span><span style="font-weight: 600">{{b.set}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 17px; font-weight: 700">Тренировок в неделю</h2>
+        <span style="font-size: 13px; color: #5F6378">в среднем 2,5</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; align-items: end; height: 110px">
+        <sc-for list="{{weeks}}" as="w" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="font-size: 11px; color: #5F6378">{{w.n}}</span>
+            <div style="width: 100%; height: {{w.h}}; border-radius: 6px; background: {{w.color}}"></div>
+            <span style="font-size: 10px; color: #5F6378">{{w.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 13px; color: #5F6378">Ноябрь — 11 тренировок, октябрь — 9.</div>
+    </section>
+  </div>
+
+  <nav aria-label="Разделы тренировок" style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #FFFFFF; border-top: 1px solid #E6E7F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; box-sizing: border-box">
+    <a href="WorkoutToday.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"></path></svg>Сегодня</a>
+    <a href="WorkoutHistory.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>История</a>
+    <a href="WorkoutActive.dc.html" aria-label="Начать тренировку" style="display: flex; justify-content: center; text-decoration: none">
+      <span style="width: 52px; height: 52px; margin-top: -4px; border-radius: 26px; background: #5847E0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+    <a href="WorkoutProgress.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5847E0; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-7"></path><path d="M14 9h6v6"></path></svg>Прогресс</a>
+    <a href="Programs.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg>Программы</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const best = [
+      { date: 'Вчера', set: '70 кг × 6' },
+      { date: '20 нояб', set: '67,5 кг × 6' },
+      { date: '13 нояб', set: '65 кг × 8' },
+      { date: '6 нояб', set: '65 кг × 6' },
+    ];
+    const counts = [2, 3, 2, 2, 3, 3, 2, 3];
+    const labels = ['5.10', '12.10', '19.10', '26.10', '2.11', '9.11', '16.11', '23.11'];
+    const weeks = counts.map((n, i) => ({ n, label: labels[i], h: Math.round((n / 3) * 70) + 'px', color: i === counts.length - 1 ? '#5847E0' : '#D9D6FA' }));
+    return { best, weeks };
+  }
+}
+</script>
+</body>
+</html>

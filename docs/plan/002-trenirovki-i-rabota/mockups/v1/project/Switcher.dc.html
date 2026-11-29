@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Переключатель разделов</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 720px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+    <div role="tablist" aria-label="Раздел" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+      <button role="tab" aria-selected="true" style="min-height: 38px; border: 0; border-radius: 10px; background: #ECEAFD; color: #3F2FC0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Деньги</button>
+      <a href="WorkoutToday.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Тренировки</a>
+      <a href="Work.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Работа</a>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Воскресенье, 29 ноября</div>
+        <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 24px; font-weight: 700">Добрый день</h1>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button aria-label="Обновить из Monobank" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E6E7F0; background: #FFFFFF; color: #15162B; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 4v5h-5"></path></svg>
+        </button>
+        <button aria-label="Настройки" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E6E7F0; background: #FFFFFF; color: #15162B; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+        </button>
+      </div>
+    </div>
+
+    <section style="background: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 14px; color: #5F6378">Общий баланс</div>
+      <div style="font-family: Manrope, Inter, sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -0.02em">25 435 ₴</div>
+      <div style="font-size: 13px; color: #0F7B55; font-weight: 600">↑ 8 % <span style="color: #5F6378; font-weight: 400">за 30 дней</span></div>
+      <svg width="310" height="90" viewBox="0 0 310 90" aria-hidden="true"><path d="M0 64 C30 60 45 52 70 54 S115 70 140 66 S185 42 210 46 S250 58 270 36 S295 24 310 22" fill="none" stroke="#5847E0" stroke-width="2.5" stroke-linecap="round"></path></svg>
+    </section>
+    <p style="margin: 0 4px; font-size: 13px; color: #5F6378; line-height: 1.45">«Деньги» — всё как сейчас. Переключатель остаётся вверху на всех главных экранах; выбранный раздел запоминается.</p>
+  </div>
+
+  <nav aria-label="Разделы денег" style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #FFFFFF; border-top: 1px solid #E6E7F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; box-sizing: border-box">
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5847E0; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"></rect></svg>Главная</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M16 14.5h2"></path></svg>Счета</a>
+    <a href="#" aria-label="Добавить трату" style="display: flex; justify-content: center; text-decoration: none">
+      <span style="width: 52px; height: 52px; margin-top: -4px; border-radius: 26px; background: #5847E0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"></path></svg>Аналитика</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.8" fill="currentColor"></circle></svg>Цели</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

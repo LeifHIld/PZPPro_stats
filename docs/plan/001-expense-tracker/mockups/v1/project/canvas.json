@@ -2,41 +2,317 @@
   "v": 3,
   "attachments": {},
   "boards": {
-    "Accounts.dc.html": { "h": 844, "title": "Счета", "w": 390, "x": 470, "y": 0, "page": "m001" },
-    "AddExpense.dc.html": { "h": 844, "title": "Добавить трату", "w": 390, "x": 0, "y": 1600, "page": "m001" },
-    "Analytics.dc.html": { "h": 1150, "title": "Аналитика", "w": 390, "x": 940, "y": 0, "page": "m001" },
-    "Error.dc.html": { "h": 844, "title": "Ошибка Monobank", "w": 390, "x": 1880, "y": 1600, "page": "m001" },
-    "Goals.dc.html": { "h": 844, "title": "Цели", "w": 390, "x": 1410, "y": 0, "page": "m001" },
-    "HomeDark.dc.html": { "h": 1200, "title": "Главная — тёмная тема", "w": 390, "x": 0, "y": 2900, "page": "m001" },
-    "Loading.dc.html": { "h": 844, "title": "Загрузка истории", "w": 390, "x": 1410, "y": 1600, "page": "m001" },
-    "Main.dc.html": { "h": 1200, "title": "Главная", "w": 390, "x": 0, "y": 0, "page": "m001" },
-    "Names.dc.html": { "h": 844, "title": "Название и иконка — 3 варианта", "w": 880, "x": 470, "y": 2900, "page": "m001" },
-    "Onboarding.dc.html": { "h": 844, "title": "Пусто: первый запуск", "w": 390, "x": 940, "y": 1600, "page": "m001" },
-    "Operation.dc.html": { "h": 844, "title": "Операция: смена категории", "w": 390, "x": 470, "y": 1600, "page": "m001" },
-    "Settings.dc.html": { "h": 844, "title": "Настройки", "w": 390, "x": 1880, "y": 0, "page": "m001" },
-    "Operations.dc.html": { "h": 1150, "title": "M-002 · Все операции", "w": 390, "x": 0, "y": 0, "page": "m002" },
-    "OperationsEmpty.dc.html": { "h": 844, "title": "M-002 · Поиск: ничего не нашли", "w": 390, "x": 470, "y": 0, "page": "m002" },
-    "Budget.dc.html": { "h": 1150, "title": "M-002 · Бюджет (правка лимита)", "w": 390, "x": 940, "y": 0, "page": "m002" },
-    "Categories.dc.html": { "h": 1000, "title": "M-002 · Категории и правила", "w": 390, "x": 1410, "y": 0, "page": "m002" }
+    "Accounts.dc.html": {
+      "h": 844,
+      "title": "Счета",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "m001"
+    },
+    "AddExpense.dc.html": {
+      "h": 844,
+      "title": "Добавить трату",
+      "w": 390,
+      "x": 0,
+      "y": 1600,
+      "page": "m001"
+    },
+    "Analytics.dc.html": {
+      "h": 1150,
+      "title": "Аналитика",
+      "w": 390,
+      "x": 940,
+      "y": 0,
+      "page": "m001"
+    },
+    "Error.dc.html": {
+      "h": 844,
+      "title": "Ошибка Monobank",
+      "w": 390,
+      "x": 1880,
+      "y": 1600,
+      "page": "m001"
+    },
+    "Goals.dc.html": {
+      "h": 844,
+      "title": "Цели",
+      "w": 390,
+      "x": 1410,
+      "y": 0,
+      "page": "m001"
+    },
+    "HomeDark.dc.html": {
+      "h": 1200,
+      "title": "Главная — тёмная тема",
+      "w": 390,
+      "x": 0,
+      "y": 2900,
+      "page": "m001"
+    },
+    "Loading.dc.html": {
+      "h": 844,
+      "title": "Загрузка истории",
+      "w": 390,
+      "x": 1410,
+      "y": 1600,
+      "page": "m001"
+    },
+    "Main.dc.html": {
+      "h": 1200,
+      "title": "Главная",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "m001"
+    },
+    "Names.dc.html": {
+      "h": 844,
+      "title": "Название и иконка — 3 варианта",
+      "w": 880,
+      "x": 470,
+      "y": 2900,
+      "page": "m001"
+    },
+    "Onboarding.dc.html": {
+      "h": 844,
+      "title": "Пусто: первый запуск",
+      "w": 390,
+      "x": 940,
+      "y": 1600,
+      "page": "m001"
+    },
+    "Operation.dc.html": {
+      "h": 844,
+      "title": "Операция: смена категории",
+      "w": 390,
+      "x": 470,
+      "y": 1600,
+      "page": "m001"
+    },
+    "Settings.dc.html": {
+      "h": 844,
+      "title": "Настройки",
+      "w": 390,
+      "x": 1880,
+      "y": 0,
+      "page": "m001"
+    },
+    "Operations.dc.html": {
+      "h": 1150,
+      "title": "M-002 · Все операции",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "m002"
+    },
+    "OperationsEmpty.dc.html": {
+      "h": 844,
+      "title": "M-002 · Поиск: ничего не нашли",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "m002"
+    },
+    "Budget.dc.html": {
+      "h": 1150,
+      "title": "M-002 · Бюджет (правка лимита)",
+      "w": 390,
+      "x": 940,
+      "y": 0,
+      "page": "m002"
+    },
+    "Categories.dc.html": {
+      "h": 1000,
+      "title": "M-002 · Категории и правила",
+      "w": 390,
+      "x": 1410,
+      "y": 0,
+      "page": "m002"
+    },
+    "Switcher.dc.html": {
+      "h": 720,
+      "title": "M-003 · Переключатель разделов (Деньги)",
+      "w": 390,
+      "x": 0,
+      "y": 0,
+      "page": "m003"
+    },
+    "WorkoutToday.dc.html": {
+      "h": 844,
+      "title": "M-003 · Тренировки · Сегодня",
+      "w": 390,
+      "x": 470,
+      "y": 0,
+      "page": "m003"
+    },
+    "WorkoutEmpty.dc.html": {
+      "h": 844,
+      "title": "M-003 · Тренировки · первый раз (пусто)",
+      "w": 390,
+      "x": 940,
+      "y": 0,
+      "page": "m003"
+    },
+    "WorkoutActive.dc.html": {
+      "h": 1250,
+      "title": "M-003 · Идёт тренировка",
+      "w": 390,
+      "x": 1410,
+      "y": 0,
+      "page": "m003"
+    },
+    "ExercisePicker.dc.html": {
+      "h": 844,
+      "title": "M-003 · Выбор упражнения",
+      "w": 390,
+      "x": 1880,
+      "y": 0,
+      "page": "m003"
+    },
+    "Programs.dc.html": {
+      "h": 844,
+      "title": "M-003 · Программы",
+      "w": 390,
+      "x": 0,
+      "y": 1650,
+      "page": "m003"
+    },
+    "ProgramEdit.dc.html": {
+      "h": 950,
+      "title": "M-003 · Программа: правка",
+      "w": 390,
+      "x": 470,
+      "y": 1650,
+      "page": "m003"
+    },
+    "WorkoutHistory.dc.html": {
+      "h": 844,
+      "title": "M-003 · История",
+      "w": 390,
+      "x": 940,
+      "y": 1650,
+      "page": "m003"
+    },
+    "WorkoutProgress.dc.html": {
+      "h": 1000,
+      "title": "M-003 · Прогресс",
+      "w": 390,
+      "x": 1410,
+      "y": 1650,
+      "page": "m003"
+    },
+    "Work.dc.html": {
+      "h": 844,
+      "title": "M-003 · Работа",
+      "w": 390,
+      "x": 1880,
+      "y": 1650,
+      "page": "m003"
+    }
   },
-  "createdOnFiles": { "at": "2026-11-27T15:00:00Z", "v": 1 },
+  "createdOnFiles": {
+    "at": "2026-11-27T15:00:00Z",
+    "v": 1
+  },
   "designSystems": [],
-  "launch": { "view": "canvas" },
+  "launch": {
+    "view": "canvas"
+  },
   "notes": {
-    "t1": { "kind": "title1", "maxW": 2270, "text": "Экраны (вкладки внизу)", "w": 240, "x": 0, "y": -300, "page": "m001" },
-    "t2": { "kind": "title1", "maxW": 2270, "text": "Действия и состояния", "w": 240, "x": 0, "y": 1300, "page": "m001" },
-    "t3": { "kind": "title1", "maxW": 1350, "text": "Тёмная тема и название", "w": 240, "x": 0, "y": 2600, "page": "m001" },
-    "t4": { "kind": "title1", "maxW": 1800, "text": "M-002 · Все операции, бюджет, категории", "x": 0, "y": -300, "page": "m002" }
+    "t1": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Экраны (вкладки внизу)",
+      "w": 240,
+      "x": 0,
+      "y": -300,
+      "page": "m001"
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Действия и состояния",
+      "w": 240,
+      "x": 0,
+      "y": 1300,
+      "page": "m001"
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1350,
+      "text": "Тёмная тема и название",
+      "w": 240,
+      "x": 0,
+      "y": 2600,
+      "page": "m001"
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "M-002 · Все операции, бюджет, категории",
+      "x": 0,
+      "y": -300,
+      "page": "m002"
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "M-003 · Тренировки: сегодня, тренировка, упражнения",
+      "x": 0,
+      "y": -300,
+      "page": "m003"
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "M-003 · Программы, история, прогресс, «Работа»",
+      "x": 0,
+      "y": 1350,
+      "page": "m003"
+    }
   },
   "order": [
-    "Main.dc.html", "Accounts.dc.html", "Analytics.dc.html", "Goals.dc.html", "Settings.dc.html",
-    "AddExpense.dc.html", "Operation.dc.html", "Onboarding.dc.html", "Loading.dc.html", "Error.dc.html",
-    "HomeDark.dc.html", "Names.dc.html",
-    "Operations.dc.html", "OperationsEmpty.dc.html", "Budget.dc.html", "Categories.dc.html"
+    "Main.dc.html",
+    "Accounts.dc.html",
+    "Analytics.dc.html",
+    "Goals.dc.html",
+    "Settings.dc.html",
+    "AddExpense.dc.html",
+    "Operation.dc.html",
+    "Onboarding.dc.html",
+    "Loading.dc.html",
+    "Error.dc.html",
+    "HomeDark.dc.html",
+    "Names.dc.html",
+    "Operations.dc.html",
+    "OperationsEmpty.dc.html",
+    "Budget.dc.html",
+    "Categories.dc.html",
+    "Switcher.dc.html",
+    "WorkoutToday.dc.html",
+    "WorkoutEmpty.dc.html",
+    "WorkoutActive.dc.html",
+    "ExercisePicker.dc.html",
+    "Programs.dc.html",
+    "ProgramEdit.dc.html",
+    "WorkoutHistory.dc.html",
+    "WorkoutProgress.dc.html",
+    "Work.dc.html"
   ],
   "pages": [
-    { "id": "m001", "name": "M-001 · одобрено" },
-    { "id": "m002", "name": "M-002 · на одобрение" }
+    {
+      "id": "m001",
+      "name": "M-001 · одобрено"
+    },
+    {
+      "id": "m002",
+      "name": "M-002 · одобрено"
+    },
+    {
+      "id": "m003",
+      "name": "M-003 · тренировки и «Работа» · на одобрение"
+    }
   ],
   "title": "Трекер трат — макеты v1"
 }

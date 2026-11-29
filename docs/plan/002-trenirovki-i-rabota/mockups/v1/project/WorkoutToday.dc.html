@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тренировки · Сегодня</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+    <div role="tablist" aria-label="Раздел" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 14px; padding: 4px">
+      <a href="Switcher.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Деньги</a>
+      <button role="tab" aria-selected="true" style="min-height: 38px; border: 0; border-radius: 10px; background: #ECEAFD; color: #3F2FC0; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">Тренировки</button>
+      <a href="Work.dc.html" role="tab" aria-selected="false" style="min-height: 38px; border-radius: 10px; color: #5F6378; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Работа</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6378">Воскресенье, 29 ноября</div>
+      <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 24px; font-weight: 700">Сегодня</h1>
+    </div>
+
+    <section style="background: #5847E0; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-size: 13px; color: #D9D6FA">Следующая по очереди</div>
+      <div style="font-family: Manrope, Inter, sans-serif; font-size: 24px; font-weight: 800">День B — спина</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="font-size: 12px; background: rgba(255,255,255,0.16); border-radius: 8px; padding: 4px 8px">Тяга верхнего блока</span>
+        <span style="font-size: 12px; background: rgba(255,255,255,0.16); border-radius: 8px; padding: 4px 8px">Тяга штанги в наклоне</span>
+        <span style="font-size: 12px; background: rgba(255,255,255,0.16); border-radius: 8px; padding: 4px 8px">Подтягивания</span>
+        <span style="font-size: 12px; background: rgba(255,255,255,0.16); border-radius: 8px; padding: 4px 8px">+2</span>
+      </div>
+      <a href="WorkoutActive.dc.html" style="min-height: 50px; border-radius: 14px; background: #FFFFFF; color: #3F2FC0; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Начать «День B»</a>
+      <button style="min-height: 40px; border: 0; background: transparent; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; text-decoration: underline">Выбрать другую программу</button>
+    </section>
+
+    <section style="background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-size: 17px; font-weight: 700">Эта неделя</h2>
+        <span style="font-size: 14px; color: #5F6378"><b style="color: #15162B">3</b> тренировки</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center">
+        <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="width: 34px; height: 34px; border-radius: 17px; background: {{d.bg}}; color: {{d.fg}}; border: {{d.border}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; box-sizing: border-box">{{d.mark}}</span>
+            <span style="font-size: 11px; color: #5F6378">{{d.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <a href="WorkoutHistory.dc.html" style="background: #FFFFFF; border-radius: 22px; padding: 16px 18px; display: flex; align-items: center; gap: 12px; color: #15162B; text-decoration: none">
+      <span style="width: 44px; height: 44px; border-radius: 14px; background: #E3F4EC; color: #0F7B55; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"></path></svg></span>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Последняя: День A — грудь</span>
+        <span style="font-size: 12px; color: #5F6378">вчера · 1 ч 10 мин · 5 упражнений · 14 подходов</span>
+      </span>
+      <span style="color: #5F6378" aria-hidden="true">›</span>
+    </a>
+  </div>
+
+  <nav aria-label="Разделы тренировок" style="position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #FFFFFF; border-top: 1px solid #E6E7F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; box-sizing: border-box">
+    <a href="WorkoutToday.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #5847E0; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"></path></svg>Сегодня</a>
+    <a href="WorkoutHistory.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>История</a>
+    <a href="WorkoutActive.dc.html" aria-label="Начать тренировку" style="display: flex; justify-content: center; text-decoration: none">
+      <span style="width: 52px; height: 52px; margin-top: -4px; border-radius: 26px; background: #5847E0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></a>
+    <a href="WorkoutProgress.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-7"></path><path d="M14 9h6v6"></path></svg>Прогресс</a>
+    <a href="Programs.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5F6378; text-decoration: none; min-height: 44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg>Программы</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const days = [['Пн', 'done'], ['Вт', ''], ['Ср', ''], ['Чт', 'done'], ['Пт', ''], ['Сб', 'done'], ['Вс', 'today']];
+    const week = days.map(([name, s]) => ({
+      name,
+      mark: s === 'done' ? '✓' : '',
+      bg: s === 'done' ? '#5847E0' : '#F3F4F9',
+      fg: s === 'done' ? '#FFFFFF' : '#5F6378',
+      border: s === 'today' ? '2px solid #5847E0' : '0',
+    }));
+    return { week };
+  }
+}
+</script>
+</body>
+</html>

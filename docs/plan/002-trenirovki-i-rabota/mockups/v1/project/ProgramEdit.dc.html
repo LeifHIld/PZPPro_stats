@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Программа: правка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 950px; position: relative; overflow: hidden; background: #F3F4F9; color: #15162B; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+  <div style="padding: 48px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Programs.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 16px; color: #5847E0; text-decoration: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Программы</a>
+      <a href="Programs.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #5847E0; text-decoration: none">Готово</a>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #5F6378">Название</span>
+      <input type="text" value="День B — спина" style="min-height: 52px; border-radius: 14px; border: 1px solid #D5D7E2; background: #FFFFFF; padding: 0 14px; font-family: Manrope, Inter, sans-serif; font-size: 20px; font-weight: 700; color: #15162B; box-sizing: border-box">
+    </label>
+
+    <div style="font-size: 13px; font-weight: 600; color: #5F6378; margin-top: 4px">Упражнения · по порядку</div>
+    <ol style="margin: 0; padding: 4px 14px; list-style: none; background: #FFFFFF; border-radius: 20px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+        <li style="display: flex; align-items: center; gap: 8px; min-height: 56px; border-bottom: {{it.sep}}">
+          <span style="width: 24px; font-size: 13px; color: #5F6378; text-align: center">{{it.n}}</span>
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 500">{{it.name}}</span><span style="font-size: 12px; color: #5F6378">{{it.group}}</span></span>
+          <button aria-label="{{it.upLabel}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: #F3F4F9; color: #5F6378; font-size: 14px">↑</button>
+          <button aria-label="{{it.downLabel}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: #F3F4F9; color: #5F6378; font-size: 14px">↓</button>
+          <button aria-label="{{it.delLabel}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: #B42318; font-size: 18px">×</button>
+        </li>
+      </sc-for>
+    </ol>
+    <a href="ExercisePicker.dc.html" style="min-height: 52px; border-radius: 16px; border: 1.5px dashed #C9C4F5; color: #5847E0; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">+ Добавить упражнение</a>
+    <p style="margin: 0 4px; font-size: 12px; color: #5F6378; line-height: 1.45">Подходы и веса задаются во время тренировки — Stats подставит то, что было в прошлый раз.</p>
+    <button style="margin-top: 8px; min-height: 50px; border: 0; border-radius: 16px; background: #FFFFFF; color: #B42318; font-family: Inter, sans-serif; font-size: 15px">Удалить программу</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":950}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [['Тяга верхнего блока', 'Спина'], ['Тяга штанги в наклоне', 'Спина'], ['Подтягивания', 'Спина · свой вес'], ['Гиперэкстензия', 'Спина'], ['Бег', 'Кардио · время и дистанция']];
+    const items = raw.map(([name, group], i) => ({
+      n: i + 1, name, group, sep: i === raw.length - 1 ? '0' : '1px solid #EDEEF4',
+      upLabel: 'Выше: ' + name, downLabel: 'Ниже: ' + name, delLabel: 'Убрать: ' + name,
+    }));
+    return { items };
+  }
+}
+</script>
+</body>
+</html>
