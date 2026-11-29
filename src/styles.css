@@ -505,3 +505,13 @@ body.has-sections #screen { padding-top: 16px; }
 body.tabs-hidden #tabs { display: none; }
 body.tabs-hidden #screen { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
 .soon { margin-top: 24px; background: var(--card); border-radius: 22px; padding: 20px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+/* Раздел «Работа» (R-23) */
+.work-card { display: flex; flex-direction: column; gap: 14px; }
+.work-head { display: flex; align-items: center; gap: 14px; }
+.work-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--teal-soft); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.work-title { font-size: 17px; font-weight: 600; }
+.work-edit { padding: 0; min-height: 0; font-size: 13px; }
+.work-open { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.work-note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.bud-edit-btns.is-single { grid-template-columns: 1fr; }

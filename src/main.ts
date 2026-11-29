@@ -22,6 +22,7 @@ import { mountBudget } from './screens/budget';
 import { mountOperations } from './screens/operations';
 import { mountAnalytics } from './screens/analytics';
 import { mountSettings } from './screens/settings';
+import { mountWork } from './screens/work';
 import { rememberRoute, renderSwitcher, renderWorkoutTabs, routeFromHash, startHash, WORKOUT_TABS, type Route } from './ui/sections';
 
 const screen = document.getElementById('screen')!;
@@ -51,7 +52,7 @@ const MONEY: Record<TabId, Mount> = {
   goals: (root, db) => mountGoals(root, { db }),
 };
 
-// Пока тренировки и «Работа» не готовы — короткая заглушка (их сделают задачи R-23…R-29)
+// Пока тренировки не готовы — короткая заглушка (их сделают задачи R-24…R-29)
 const soon = (title: string, text: string): Mount => (root) => {
   root.innerHTML = `<h1 class="screen-title">${title}</h1><p class="soon">${text}</p>`;
   return () => {};
@@ -63,7 +64,7 @@ const WORKOUTS: Record<string, Mount> = {
   programs: soon('Программы', 'Здесь будут ваши программы: «День A», «День B»…'),
   start: soon('Тренировка', 'Начать тренировку можно будет здесь.'),
 };
-const WORK: Mount = soon('Работа', 'Здесь будет кнопка, которая открывает рабочего бота в Telegram.');
+const WORK: Mount = (root, db) => mountWork(root, { db });
 
 function mountInto(fn: Mount): void {
   unmount?.();
