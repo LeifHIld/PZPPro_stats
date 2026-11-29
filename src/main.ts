@@ -9,6 +9,7 @@ import '@fontsource/manrope/cyrillic-800.css';
 import '@fontsource/manrope/latin-700.css';
 import '@fontsource/manrope/latin-800.css';
 import './styles.css';
+import './styles-workouts.css';
 import { renderTabs, tabFromHash, TABS, type TabId } from './ui/tabs';
 import { getDb } from './data/store';
 import { META_MODE, mountOnboarding } from './screens/onboarding';
@@ -23,6 +24,10 @@ import { mountOperations } from './screens/operations';
 import { mountAnalytics } from './screens/analytics';
 import { mountSettings } from './screens/settings';
 import { mountWork } from './screens/work';
+import { mountWorkoutToday } from './screens/workoutToday';
+import { mountWorkoutHistory, mountWorkoutProgress } from './screens/workoutHistory';
+import { mountPrograms, mountProgramEdit } from './screens/programs';
+import { mountWorkout } from './screens/workout';
 import { rememberRoute, renderSwitcher, renderWorkoutTabs, routeFromHash, startHash, WORKOUT_TABS, type Route } from './ui/sections';
 
 const screen = document.getElementById('screen')!;
@@ -52,17 +57,12 @@ const MONEY: Record<TabId, Mount> = {
   goals: (root, db) => mountGoals(root, { db }),
 };
 
-// Пока тренировки не готовы — короткая заглушка (их сделают задачи R-24…R-29)
-const soon = (title: string, text: string): Mount => (root) => {
-  root.innerHTML = `<h1 class="screen-title">${title}</h1><p class="soon">${text}</p>`;
-  return () => {};
-};
+// Вкладки тренировок (план 002)
 const WORKOUTS: Record<string, Mount> = {
-  today: soon('Сегодня', 'Тренировки появятся в следующих обновлениях: программы, подходы, история и прогресс.'),
-  history: soon('История', 'Здесь будут прошлые тренировки.'),
-  progress: soon('Прогресс', 'Здесь будет рост рабочего веса и число тренировок.'),
-  programs: soon('Программы', 'Здесь будут ваши программы: «День A», «День B»…'),
-  start: soon('Тренировка', 'Начать тренировку можно будет здесь.'),
+  today: (root, db) => mountWorkoutToday(root, { db }),
+  history: (root, db) => mountWorkoutHistory(root, { db }),
+  progress: (root, db) => mountWorkoutProgress(root, { db }),
+  programs: (root, db) => mountPrograms(root, { db }),
 };
 const WORK: Mount = (root, db) => mountWork(root, { db });
 
@@ -116,11 +116,22 @@ function show(): void {
     return;
   }
 
-  // «+» в тренировках — начать тренировку (R-26)
-  if (location.hash === '#/w/start') {
-    mountInto(WORKOUTS.start);
-    setChrome('workouts', renderWorkoutTabs(''));
+  // Идущая тренировка: «+», «Начать …», «Продолжить» (R-26) — на весь экран, без вкладок
+  const startM = location.hash.match(/^#\/w\/start(?:\/([\w-]+))?$/);
+  if (startM) {
+    mountInto((root, db) => mountWorkout(root, { db, start: startM[1] ?? '', go: (h) => (location.hash = h) }));
+    setChrome(null, null);
     document.title = 'Тренировка · Stats';
+    window.scrollTo(0, 0);
+    return;
+  }
+  // Правка программы (R-25)
+  const progM = location.hash.match(/^#\/w\/program\/([\w-]+)$/);
+  if (progM) {
+    mountInto((root, db) => mountProgramEdit(root, { db, id: progM[1] }));
+    setChrome(null, null);
+    document.title = 'Программа · Stats';
+    window.scrollTo(0, 0);
     return;
   }
 

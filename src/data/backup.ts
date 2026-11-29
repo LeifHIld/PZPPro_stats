@@ -8,6 +8,8 @@ export const META_LAST_EXPORT = 'lastExportAt';
 
 /** Не попадают в файл: токен и отметки «когда последний раз ходили в Monobank». */
 const SECRET_OR_LOCAL = ['monoToken', 'monoCallInfoAt', 'monoCallStmtAt'];
+// Новые хранилища (тренировки, план 002) в старых файлах могут отсутствовать — тогда пусто.
+const OPTIONAL = ['exercises', 'programs', 'workouts'] as const;
 
 export interface Backup {
   app: typeof BACKUP_APP;
@@ -41,6 +43,9 @@ export function parseBackup(text: string): Backup {
   if (b.version > BACKUP_VERSION) throw new Error('Файл сделан более новой версией Stats — обновите приложение.');
   for (const k of ['operations', 'accounts', 'rules', 'budgets', 'meta'] as const) {
     if (!Array.isArray(d[k])) throw new Error('Файл экспорта повреждён.');
+  }
+  for (const k of OPTIONAL) {
+    if (d[k] !== undefined && !Array.isArray(d[k])) throw new Error('Файл экспорта повреждён.');
   }
   return b;
 }

@@ -1,0 +1,108 @@
+/* ---------- Тренировки (план 002, R-25…R-29) — цвета через переменные, тёмная тема работает сама ---------- */
+.dashed-btn { width: 100%; margin-top: 14px; min-height: 52px; border-radius: 16px; border: 1.5px dashed var(--accent-dashed); background: transparent; color: var(--accent); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; font-family: var(--font); }
+
+/* Программы */
+.progs { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.prog { margin-top: 0; display: flex; flex-direction: column; gap: 8px; color: var(--text); text-decoration: none; border: 1.5px solid transparent; }
+.prog.is-next { border-color: var(--accent); }
+.prog-top { display: flex; align-items: center; gap: 10px; }
+.prog-letter { width: 36px; height: 36px; border-radius: 12px; background: var(--t); color: var(--c); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 800; flex-shrink: 0; }
+.prog-name { flex-grow: 1; font-size: 16px; font-weight: 600; min-width: 0; }
+.prog-next { font-size: 12px; font-weight: 600; color: var(--accent-strong); background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; }
+.prog-list { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.pe-top { display: flex; justify-content: space-between; align-items: center; }
+.pe-done { font-size: 16px; font-weight: 600; padding: 0; }
+.pe-name { font-family: var(--font-head) !important; font-size: 20px !important; font-weight: 700; }
+.pe-label { margin: 18px 4px 8px; }
+.pe-list { padding: 4px 14px; }
+.pe-row { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.pe-row + .pe-row { border-top: 1px solid var(--track); }
+.pe-n { width: 22px; text-align: center; font-size: 13px; color: var(--muted); }
+.pe-ex { font-size: 15px; font-weight: 500; }
+.pe-btn { width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--bg); color: var(--muted); font-size: 14px; cursor: pointer; flex-shrink: 0; }
+.pe-btn:disabled { opacity: 0.35; cursor: default; }
+.pe-del { background: transparent; color: var(--danger); font-size: 18px; }
+
+/* Выбор упражнения */
+.pick .pick-search { margin-top: 0; background: var(--bg); }
+.pick-groups { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.pick-groups .chip { min-height: 34px; padding: 0 12px; font-size: 13px; flex-shrink: 0; }
+.pick-list { display: flex; flex-direction: column; }
+.pick-item { display: flex; align-items: center; gap: 12px; min-height: 54px; border: 0; border-bottom: 1px solid var(--track); background: transparent; padding: 0; text-align: left; color: var(--text); cursor: pointer; font-family: var(--font); }
+.pick-item:disabled { cursor: default; }
+.pick-name { font-size: 15px; font-weight: 500; }
+.pick-tag { font-size: 13px; font-weight: 600; color: var(--muted); }
+.pick-tag.is-add { color: var(--accent); }
+.pick-form { display: flex; flex-direction: column; gap: 10px; }
+.pick-form select, .wp-pick select { min-height: 48px; border-radius: 12px; border: 1px solid var(--line-strong); padding: 0 12px; font-size: 16px; color: var(--text); background: var(--card); font-family: var(--font); }
+
+/* Идущая тренировка */
+.wo-top { display: flex; justify-content: space-between; align-items: center; }
+.wo-timer { font-family: var(--font-head); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wo-title { margin-top: 6px; }
+.wo-ex { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.wo-ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wo-ex-name { margin: 0; font-size: 17px; font-weight: 600; }
+.wo-more { width: 36px; height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; }
+.wo-last b { color: var(--text); }
+.wo-set { display: grid; grid-template-columns: 28px 1fr 1fr 44px; gap: 8px; align-items: center; }
+.wo-cols { font-size: 12px; color: var(--muted); gap: 6px 8px; }
+.wo-n { font-size: 13px; color: var(--muted); text-align: center; }
+.wo-in { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); text-align: center; font-size: 16px; font-weight: 600; color: var(--text); min-width: 0; width: 100%; font-family: var(--font); }
+.wo-set.is-next .wo-in { border: 1.5px solid var(--accent); }
+.wo-set.is-done .wo-in { background: var(--bg); }
+.wo-check { width: 44px; height: 40px; border-radius: 10px; border: 0; background: var(--bg); color: var(--muted-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.wo-set.is-next .wo-check { background: var(--accent); color: var(--on-accent); }
+.wo-check[aria-pressed="true"] { background: var(--green-soft); color: var(--green); }
+.wo-add-set { min-height: 40px; border: 0; border-radius: 10px; background: var(--bg); color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+.wo-finish { width: 100%; margin-top: 14px; }
+.wo-cancel { width: 100%; color: var(--danger); }
+
+/* Сегодня */
+.wt-title { margin-bottom: 14px; }
+.wt-hero { background: var(--accent); color: var(--on-accent); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.wt-hero-label { font-size: 13px; opacity: 0.85; }
+.wt-hero-name { font-family: var(--font-head); font-size: 24px; font-weight: 800; }
+.wt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wt-chip { font-size: 12px; background: rgba(255, 255, 255, 0.16); border-radius: 8px; padding: 4px 8px; }
+.wt-hero-btn { min-height: 50px; border-radius: 14px; background: var(--card); color: var(--accent-strong); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.wt-hero-other { min-height: 40px; border: 0; background: transparent; color: var(--on-accent); font-size: 14px; text-decoration: underline; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: var(--font); }
+.wt-choose { display: flex; flex-direction: column; gap: 6px; }
+.wt-choose-item { min-height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); color: var(--on-accent); display: flex; align-items: center; padding: 0 14px; text-decoration: none; font-size: 15px; }
+.wt-week { display: flex; flex-direction: column; gap: 12px; }
+.wt-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.wt-day { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wt-dot { width: 34px; height: 34px; border-radius: 17px; background: var(--bg); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; box-sizing: border-box; }
+.wt-dot.is-done { background: var(--accent); color: var(--on-accent); }
+.wt-dot.is-today { border: 2px solid var(--accent); }
+.wt-dname { font-size: 11px; color: var(--muted); }
+.wt-last { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; padding: 16px 18px; }
+.wt-empty { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 0 12px; }
+.wt-empty-ico { width: 72px; height: 72px; border-radius: 22px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.wt-empty-ico svg { width: 36px; height: 36px; }
+.wt-empty-actions { margin-top: 24px; }
+.wt-link { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* История и прогресс */
+.wh-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.wh-item { margin-top: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; }
+.wh-head { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0; text-align: left; color: var(--text); cursor: pointer; font-family: var(--font); width: 100%; }
+.wh-line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding-top: 8px; border-top: 1px solid var(--track); }
+.wh-line .acc-muted { font-size: 13px; text-align: right; }
+.wp-pick { margin-top: 12px; }
+.wp-card { display: flex; flex-direction: column; gap: 10px; }
+.wp-label { font-size: 14px; }
+.wp-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.wp-big { font-family: var(--font-head); font-size: 34px; font-weight: 800; }
+.wp-diff { font-size: 13px; font-weight: 600; }
+.wp-row { display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-top: 1px solid var(--track); }
+.wp-row .acc-muted { font-size: 14px; }
+.wp-weeks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; align-items: end; height: 110px; }
+.wp-week { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wp-bar { width: 100%; border-radius: 6px; background: var(--accent-soft3); min-height: 2px; }
+.wp-bar.is-now { background: var(--accent); }
+.wp-wn { font-size: 11px; color: var(--muted); }
+.wp-wl { font-size: 10px; color: var(--muted); }
+
+/* В шторках ничего не сжимается — прокручивается вся шторка */
+.sheet > * { flex-shrink: 0; }
